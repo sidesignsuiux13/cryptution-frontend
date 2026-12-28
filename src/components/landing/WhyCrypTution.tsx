@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import balanceImg from "@/assets/balance.svg";
 import chessImg from "@/assets/chess 1.png";
 import bridgeImg from "@/assets/bridge 1.png";
 import penImg from "@/assets/pen 1.png";
@@ -17,34 +18,40 @@ type WhyCard = {
 
 const cards: WhyCard[] = [
   {
-    punch: "Discipline",
-    image: chessImg,
-    statement: "Profitable trading is not luck. It is discipline, and discipline can be learned.",
-    body: "Sustainable success comes from knowledge, structure, and responsible risk management, not speculation or market noise.",
-  },
-  {
     punch: "Structure",
     image: bridgeImg,
-    statement: "The crypto economy does not lack opportunity. What it lacks is structure.",
-    body: "Millions enter the market, but few have access to a credible pathway combining education, practice, and progression.",
-  },
-  {
-    punch: "Profession",
-    image: penImg,
-    statement: "Trading is a profession. It deserves to be treated like one.",
-    body: "Like any profession, crypto mastery requires learning, practice, assessment, and continuous improvement.",
+    statement: "A clear path, not scattered content.",
+    body: "Most people learn crypto from reels, group chats and tips. We take you step by step, from first principles to practice, in an order that makes sense and with Indian examples, rupee figures and Indian tax rules throughout.",
   },
   {
     punch: "Practice",
     image: dumbellImg,
-    statement: "You cannot learn trading by watching someone else trade.",
-    body: "Real understanding comes from experience. Simulation, application, and performance feedback are the learning process.",
+    statement: "You cannot learn markets by watching someone else.",
+    body: "Practise in simulated markets with virtual capital, see where your decisions lead and learn from them before real money is involved.",
+  },
+  {
+    punch: "Certification",
+    image: penImg,
+    statement: "Earned, not attended.",
+    body: "Every certificate rests on assessments with pass marks set in advance. We measure discipline and process, never profit.",
+  },
+  {
+    punch: "Practitioners",
+    image: chessImg,
+    statement: "Taught by people who work in the markets.",
+    body: "Lessons carry the judgement of people who see the market every day, not theory read out from slides.",
+  },
+  {
+    punch: "Independence",
+    image: balanceImg,
+    statement: "Education, never advice.",
+    body: "No tips, no token calls and no promise of returns. We teach you how to think, and every decision stays yours.",
   },
   {
     punch: "Legacy",
     image: leafImg,
-    statement: "The best traders do more than build wealth. They build the next generation of traders.",
-    body: "Knowledge creates value, but shared knowledge creates ecosystems. True mastery is measured by performance and contribution.",
+    statement: "Learn it, then pass it on.",
+    body: "Knowledge grows when it is shared. Our learners go on to become peers, mentors and teachers, helping the next generation learn the right way.",
   },
 ];
 
@@ -64,7 +71,7 @@ function WhyCardItem({ card }: Readonly<{ card: WhyCard }>) {
         <img
           src={card.image}
           alt=""
-          className="h-[88%] w-[88%] object-contain transition-transform duration-500 group-hover:scale-110"
+          className="absolute top-[4%] h-[80%] w-[88%] object-contain transition-transform duration-500 group-hover:scale-110"
           loading="lazy"
           decoding="async"
         />
@@ -92,34 +99,25 @@ function WhyCardItem({ card }: Readonly<{ card: WhyCard }>) {
 }
 
 export function WhyCrypTution() {
-  const topCards = cards.slice(0, 4);
-  const legacyCard = cards[4];
-
   return (
-    <section className="section-pad relative overflow-hidden bg-transparent">
+    <section id="why-cryptution" className="section-pad relative overflow-hidden bg-transparent">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal className="max-w-4xl">
           <SectionBadge>Why CrypTution</SectionBadge>
           <SplitHeading
-            className="mt-7 font-display font-normal leading-[1.02] tracking-tight min-[520px]:whitespace-nowrap"
+            className="mt-7 font-display font-normal leading-[1.02] tracking-tight text-balance"
             style={{ fontSize: "clamp(2.5rem, 5vw, 4.25rem)" }}
           >
-            Built on <span style={{ color: "#4A9FFF" }}>conviction,</span> not hype.
+            Built on <span style={{ color: "#4A9FFF" }}>substance,</span> not hype.
           </SplitHeading>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
-          {topCards.map((card, index) => (
+        <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-2 md:gap-5">
+          {cards.map((card, index) => (
             <Reveal key={card.punch} delay={index * 0.05} className="h-full">
               <WhyCardItem card={card} />
             </Reveal>
           ))}
-
-          <div className="flex justify-center md:col-span-2">
-            <Reveal delay={0.2} className="h-full w-full md:w-[calc((100%-1.25rem)/2)]">
-              <WhyCardItem card={legacyCard} />
-            </Reveal>
-          </div>
         </div>
       </div>
     </section>

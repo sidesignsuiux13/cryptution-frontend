@@ -1,0 +1,153 @@
+[
+  {
+    "title": "About CrypTution",
+    "items": [
+      {
+        "question": "What is CrypTution?",
+        "answer": "CrypTution is India’s first structured learning and certification ecosystem for Virtual Digital Assets (VDAs). We help people understand digital asset markets, practice in a simulator before any real money is involved and earn a certificate once they meet the standard. CrypTution is an industry initiative by BitDelta India."
+      },
+      {
+        "question": "Who is CrypTution for?",
+        "answer": "Anyone who wants to understand, invest in, advise on or trade virtual digital assets. That includes first-time investors, active traders, financial advisors and finance professionals, students, and working professionals. We also run programmes for colleges, universities, wealth firms and corporates."
+      },
+      {
+        "question": "Do I need any prior knowledge of crypto or trading?",
+        "answer": "No. Our programmes start from first principles, so complete beginners can join. If you already know the basics, you can choose a pathway or a CryptoPedia course that takes you further."
+      },
+      {
+        "question": "How is CrypTution different from YouTube videos or free courses?",
+        "answer": "Free content gives you information. CrypTution gives you a structured path: a curriculum in the right order, practice in a simulator, assessments with a fixed standard, a certificate you earn, and mentors and a community to learn with. We also give no tips and promise no returns."
+      },
+      {
+        "question": "Who does CrypTution work with?",
+        "answer": "Our LMS certification pathways are delivered with our knowledge partner, AAFM India. We also run programmes with colleges and institutions, such as Masters’ Union, which become our knowledge partners for those programmes. BitDelta India, an FIU-IND registered exchange, is our exchange partner for learners who choose to take part in live markets."
+      },
+      {
+        "question": "How is CrypTution connected to BitDelta India?",
+        "answer": "CrypTution is an industry initiative by BitDelta India. Our teaching is independent: we never recommend any platform, token or product. Learners who choose to take part in live markets after certification can do so through BitDelta India, subject to its onboarding, KYC and risk requirements."
+      }
+    ]
+  },
+  {
+    "title": "Learning and Pathways",
+    "items": [
+      {
+        "question": "What certification pathways do you offer?",
+        "answer": "We offer three LMS-based learning pathways, delivered with our knowledge partner, AAFM India. Certified Virtual Asset Investor (CVAI) is for anyone who wants to invest with understanding. Certified Virtual Asset Practitioner (CVAP) is for advisors and finance professionals. Certified Virtual Asset Trader (CVAT), launching soon, is for those who want to trade with discipline."
+      },
+      {
+        "question": "What do Padho, Seekho and Badho mean?",
+        "answer": "They are the three stages every LMS pathway follows. Padho (Learn) is where you study the subject through structured modules. Seekho (Practice) is where you apply it in our simulator with virtual capital. Badho (Grow) is where you keep developing through mentorship, the community and advanced learning, and, if you choose, take part in live markets."
+      },
+      {
+        "question": "What is the Trader’s Ladder?",
+        "answer": "The four levels of the CVAT pathway: Beginner, Advanced, Expert and Institutional. Each level has its own curriculum, simulator work, assessments and certificate. You move up by showing discipline, consistency and sound process, never by how much you make."
+      },
+      {
+        "question": "How long does a pathway take?",
+        "answer": "Certification pathways are self-paced, so you can study around your work or college. How long you take depends on the pathway and the time you give it each week."
+      },
+      {
+        "question": "What is CryptoPedia?",
+        "answer": "CryptoPedia is our library of short, certified courses, each on a single topic, from wallet security to crypto tax in India. Each course takes about 90 minutes and ends with a quiz and a certificate. It suits anyone who wants to learn one subject without taking a full pathway."
+      },
+      {
+        "question": "Can I learn in a classroom?",
+        "answer": "Yes, through our partners. We deliver classroom and live programmes with colleges, institutions and partner organisations, not as standalone public classes. If your institution would like to host a CrypTution programme, get in touch with us."
+      },
+      {
+        "question": "What happens in the simulator?",
+        "answer": "You trade in simulated markets with virtual capital, so no real money is at stake. You work through market scenarios, set a stop-loss on every trade, keep a trading journal and get feedback on your decisions."
+      }
+    ]
+  },
+  {
+    "title": "Certification and Assessment",
+    "items": [
+      {
+        "question": "How am I assessed?",
+        "answer": "On our LMS, each module ends with a test and every pathway ends with a final examination. Minimum pass marks are 60% and you get up to three attempts. Learners who score 80% or above receive a Distinction. Programmes run with our partner institutions have their own assessments, held to the similar standard."
+      },
+      {
+        "question": "What certificate will I receive?",
+        "answer": "Once you pass, you receive a certificate showing your name, learner ID and date. LMS pathways lead to a CrypTution certificate, delivered with our knowledge partner, AAFM India. Programmes run with a college or institution lead to a certificate issued jointly by CrypTution and that institution. CryptoPedia courses carry their own certificate for each topic."
+      },
+      {
+        "question": "Are CrypTution certificates recognised?",
+        "answer": "A CrypTution certificate shows that you have completed a defined curriculum and passed assessments set to a fixed standard. Our LMS pathways are delivered with our knowledge partner, AAFM India. Programmes we run with colleges and institutions carry a certificate issued jointly with the institution, which acts as our knowledge partner for that programme. As with any education certificate, it reflects your learning and is not a professional license."
+      }
+    ]
+  },
+  {
+    "title": "Money and Trading",
+    "items": [
+      {
+        "question": "Do I have to trade with real money?",
+        "answer": "No. All practice happens in the simulator with virtual capital. Live market participation is always optional and only after certification, if you choose it."
+      },
+      {
+        "question": "Will CrypTution give me money to trade?",
+        "answer": "No. CrypTution is an education provider, not a funding programme. Some pathways may include benefits from our exchange partner, subject to their terms and eligibility."
+      },
+      {
+        "question": "Does CrypTution give trading signals or investment advice?",
+        "answer": "No. Our courses, Market Intelligence, AI Learning and community discussions are for education only. We never tell you what to buy, sell or hold."
+      },
+      {
+        "question": "Does CrypTution guarantee profits or returns?",
+        "answer": "No. Nobody can. Our aim is to help you build the knowledge, discipline and practical skills to make your own informed decisions."
+      }
+    ]
+  },
+  {
+    "title": "AI Learning, Mentorship and Community",
+    "items": [
+      {
+        "question": "How does AI Learning work?",
+        "answer": "AI Learning follows your progress across every course and session you take with us. It suggests what to study next, spots the topics you find hard and gives feedback on your simulator practice. It never gives trading signals."
+      },
+      {
+        "question": "How can I get a mentor?",
+        "answer": "You can apply for mentorship through our Community page. We match you with a certified mentor based on your pathway, experience, goals and learning style."
+      },
+      {
+        "question": "What is the Train-the-Trainer programme?",
+        "answer": "It is a path for learners who show the strongest discipline and understanding to train as mentors and educators and help teach future cohorts."
+      }
+    ]
+  },
+  {
+    "title": "For Institutions",
+    "items": [
+      {
+        "question": "Do you work with colleges and universities?",
+        "answer": "Yes. Through our Campus Programme, we run industry-led VDA courses, masterclasses and certification for students, shaped around each college. We already work with leading institutions such as Masters’ Union."
+      },
+      {
+        "question": "Do you offer programmes for wealth managers, advisors and companies?",
+        "answer": "Yes. We run capability programmes for wealth managers, advisors, family offices, banks, corporates and fintechs, delivered in person or live online."
+      }
+    ]
+  },
+  {
+    "title": "Getting Started",
+    "items": [
+      {
+        "question": "Is CrypTution available across India?",
+        "answer": "Yes. Our online programmes can be taken from anywhere in India. Classroom programmes run through our partner colleges and institutions."
+      },
+      {
+        "question": "Will there be physical learning centres?",
+        "answer": "Yes, this is planned. We aim to open learning centres in Tier 2, Tier 3 and Tier 4 cities, bringing learning, mentorship and community closer to home."
+      },
+      {
+        "question": "How do I get started?",
+        "answer": "Choose the pathway or course that fits your goals, register on our website and start with Padho."
+      },
+      {
+        "question": "How can I contact CrypTution?",
+        "answer": "Email us at connect@cryptution.com or call +91 88282 96716."
+      }
+    ]
+  }
+]

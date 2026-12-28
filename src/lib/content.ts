@@ -36,37 +36,7 @@ export const seo = {
 
 export const legalDisclaimerVerbatim = `This content is intended solely for educational and informational purposes and should not be construed as financial, investment, legal, or tax advice. Viewers should conduct their own research and consult qualified professionals before making any financial decisions. Crypto products and Virtual Digital Assets (VDAs) are unregulated and can be highly risky. There may be no regulatory recourse for losses arising from such transactions. Prices are volatile, and users should exercise caution before investing. For the purposes of this content, the terms 'crypto assets,' 'digital assets,' 'cryptocurrency,' and 'Virtual Digital Assets (VDAs)' are used interchangeably and broadly refer to blockchain-based digital assets and cryptographic tokens. The use of the term 'cryptocurrency' is solely for educational and descriptive purposes and should not be interpreted as recognition of such assets as legal currency, legal tender, or regulated financial instruments.`;
 
-export const marketDisclaimer =
-  "Market data and analysis tools on CrypTution are provided solely for educational purposes and do not constitute financial advice, investment advice, or trading signals.";
-
-export const learningTracks = [
-  "Certified Virtual Asset Investor (CVAI)",
-  "Certified Virtual Asset Practitioner (CVAP)",
-  "Certified Virtual Asset Trader (CVAT)",
-  "Not Sure",
-] as const;
-
-export const contactInterests = [
-  "Certified Virtual Asset Investor (CVAI) Pathway",
-  "Certified Virtual Asset Practitioner (CVAP) Pathway",
-  "Certified Virtual Asset Trader (CVAT) Pathway",
-  "Mentorship Programme",
-  "Learning Centres",
-  "Community & Events",
-  "Not Sure – Help Me Choose",
-] as const;
-
-export const contactObjectives = [
-  "Learn About Digital Assets",
-  "Become a More Confident Certified Virtual Asset Investor (CVAI)",
-  "Build a Long-Term Digital Asset Portfolio",
-  "Become a Certified Virtual Asset Practitioner (CVAP)",
-  "Develop Professional Trading Skills",
-  "Become a Certified Virtual Asset Trader (CVAT)",
-  "Explore Career Opportunities in the Digital Asset Ecosystem",
-  "Join the CrypTution Community",
-  "Not Sure Yet, Help Me Choose the Right Pathway",
-] as const;
+export const marketDisclaimer = "Market data and analysis on CrypTution are for educational purposes only. They are not financial or investment advice, and they are not trading signals.";
 
 export const pskFramework = [
   {
@@ -248,149 +218,26 @@ export const accreditedTrack = {
 
 export const aiFeatures = {
   homeIntro: [
-    "CrypTution's AI Learning Layer is designed to personalise learning, support simulation, and help participants build discipline throughout the Padho Seekho Badho journey.",
-    "It adapts to individual progress, identifies knowledge gaps, tracks performance, and provides insights that help participants learn more effectively and practise with greater awareness.",
+    "CrypTution’s AI Learning sees the whole of your learning, not just one course. Whether you are working through a certification, taking a CryptoPedia course, sitting in a classroom or campus programme, joining a webinar or practicing in the simulator, it connects what you do across all of them.",
+    "It notices where you are struggling, points you to what to revisit next and gives you honest feedback on the decisions you make.",
   ],
   home: [
-    "Personalised learning pathways based on goals and progress",
-    "AI-assisted simulation feedback and performance insights",
-    "Behavioural analysis to improve discipline and decision-making",
-    "Identification of knowledge gaps and learning opportunities",
-    "Continuous guidance across the Padho Seekho Badho journey",
+    ["Knows your whole journey.", "Builds one picture of your learning from every course, session, test and practice trade, wherever you took it."],
+    ["Learns your pace.", "Suggests what to study next, whether that is a module, a CryptoPedia course, a workshop or a webinar, based on your goals and progress."],
+    ["Finds the gaps.", "Spots the topics you keep getting wrong, in any course, and sends you back to them before they cost you."],
+    ["Reviews your practice.", "Gives feedback on your simulator trades: whether you followed your plan, set a stop-loss and sized the position sensibly."],
+    ["Watches your habits.", "Flags patterns such as overtrading, chasing losses or skipping your journal, so you can build real discipline."],
+    ["Grows with you.", "As you move from one course or level to the next, its guidance moves with you."],
   ],
-  philosophy:
-    "Intelligence serves discipline, not convenience. AI diagnoses, adapts, and guides, it supports teachers; it does not replace them.",
-  boundary:
-    "AI guides learners on how to think and analyse, it does not tell them what to trade.",
-  future: [
-    "AI Mentor",
-    "Predictive performance modelling",
-    "Advanced behavioural coaching",
-    "AI-generated market education insights",
-    "AI-powered mentor and community matching",
-  ],
+  boundary: "No tips, no token picks and no trade signals. AI Learning helps you think more clearly. It never thinks for you, and every decision stays yours.",
 } as const;
 
 export const communityCards = [
-  {
-    title: "Events & Webinars",
-    desc: "Market reviews, certification workshops, expert sessions, and industry discussions designed to keep participants connected to markets and continuous learning.",
-  },
-  {
-    title: "Mentorship",
-    desc: "Learn from certified, performance-verified mentors who provide guidance, accountability, and practical insights throughout your journey.",
-  },
-  {
-    title: "Networking",
-    desc: "Connect with Certified Virtual Asset Investors (CVAI), Certified Virtual Asset Practitioners (CVAP), Certified Virtual Asset Traders (CVAT), and industry professionals through digital and physical community interactions.",
-  },
-  {
-    title: "Train-the-Trainer",
-    desc: "A pathway for top-performing participants to mentor future cohorts, share knowledge, and contribute to the growth of the CrypTution ecosystem.",
-  },
-  {
-    title: "Learning Centres",
-    desc: "A growing network of learning and community hubs across Tier 2, Tier 3, and Tier 4 cities, bringing structured crypto education closer to aspiring participants.",
-  },
-] as const;
-
-export const contactPlaceholder = {
-  email: "hello@cryptution.com",
-  phone: "+91 (contact details coming soon)",
-  note: "Full contact details and social links will be published when confirmed by the client.",
-} as const;
-
-export const homeFaqs = [
-  {
-    question: "What exactly is CrypTution?",
-    answer:
-      "CrypTution is an institution-grade crypto education ecosystem designed to help individuals learn, practise, and participate responsibly in the digital asset economy. Built around the Padho Seekho Badho framework, CrypTution combines structured learning, practical simulations, certification, and community.",
-  },
-  {
-    question: "Who is CrypTution designed for?",
-    answer:
-      "CrypTution is designed for anyone looking to understand, invest in, advise on, or trade digital assets. Whether you are a beginner, aspiring Certified Virtual Asset Practitioner (CVAP), or future Certified Virtual Asset Trader (CVAT), there is a pathway designed for your goals.",
-  },
-  {
-    question: "Do I need prior crypto or trading experience?",
-    answer:
-      "No. CrypTution is designed for participants starting from zero. The Certified Virtual Asset Investor (CVAI) pathway is specifically structured to help beginners build knowledge and confidence before entering live markets.",
-  },
-  {
-    question: "What are the different learning pathways available?",
-    answer:
-      "CrypTution offers three pathways: Certified Virtual Asset Investor (CVAI) Pathway, Certified Virtual Asset Practitioner (CVAP) Pathway, and Certified Virtual Asset Trader (CVAT) Pathway. Each pathway follows the Padho Seekho Badho framework while focusing on different outcomes.",
-  },
-  {
-    question: "What is Padho Seekho Badho?",
-    answer:
-      "Padho is the study stage, Seekho is the learn through simulation and practice stage, and Badho is the implementation stage where participants apply what they have learned within the digital asset ecosystem.",
-  },
-  {
-    question: "How is CrypTution different from YouTube videos or free courses?",
-    answer:
-      "Most free content provides information without structure, feedback, accountability, or practical application. CrypTution combines learning, simulation, certification, market intelligence, mentorship, and community into a single structured journey.",
-  },
-  {
-    question: "What certifications will I receive?",
-    answer:
-      "Participants receive certifications based on their chosen pathway and successful completion of program requirements. Certifications reflect both learning and practical participation, not just theoretical knowledge.",
-  },
-  {
-    question: "Are the certifications recognised?",
-    answer:
-      "CrypTution certifications are designed in association with recognised academic and industry partners while being integrated with the BitDelta India ecosystem.",
-  },
-  {
-    question: "What is the Implementation Credit?",
-    answer:
-      "Implementation Credit is a credit provided to eligible participants upon successful completion of programme requirements. The credit can be utilised during the Badho stage to support practical application of learning.",
-  },
-  {
-    question: "Will I receive trading capital?",
-    answer:
-      "CrypTution is an education platform, not a funding programme. Certain pathways may include Implementation Credits or participation benefits, subject to programme terms and eligibility requirements.",
-  },
-  {
-    question: "Does CrypTution provide trading signals or investment advice?",
-    answer:
-      "No. CrypTution is an education and certification ecosystem. Market Intelligence, AI Learning, and community discussions are intended solely for educational purposes and should not be considered investment advice or trading recommendations.",
-  },
-  {
-    question: "How does the AI Learning Layer work?",
-    answer:
-      "The AI Learning Layer personalises learning pathways, tracks progress, identifies knowledge gaps, and provides insights throughout the Padho Seekho Badho journey. Its purpose is to enhance learning, not provide trading signals.",
-  },
-  {
-    question: "What is the Trading Ladder?",
-    answer:
-      "The Trading Ladder is CrypTution's framework that maps the evolution of a trader from Beginner Trader to Advanced Trader, Expert Trader, and Institutional Trader, based on discipline, consistency, and demonstrated capability.",
-  },
-  {
-    question: "What is the Train-the-Trainer Programme?",
-    answer:
-      "The Train-the-Trainer Programme enables top-performing participants to become mentors, educators, and contributors within the CrypTution ecosystem, helping develop the next generation of participants.",
-  },
-  {
-    question: "Will CrypTution have physical learning centres?",
-    answer:
-      "Yes. CrypTution plans to establish Learning Centres across Tier 2, Tier 3, and Tier 4 cities, creating local hubs for education, mentorship, networking, and community engagement.",
-  },
-  {
-    question: "Is CrypTution available across India?",
-    answer:
-      "Yes. CrypTution is designed as a digital-first platform accessible across India, complemented by a growing network of physical Learning Centres.",
-  },
-  {
-    question: "How do I get started?",
-    answer:
-      "Simply choose the pathway that best aligns with your goals, complete the enrolment process, and begin your journey through Padho, Seekho, and Badho.",
-  },
-  {
-    question: "Does CrypTution guarantee profits or returns?",
-    answer:
-      "No. CrypTution does not promise profits, returns, or trading success. Our objective is to help participants develop the knowledge, discipline, and practical skills required to make informed decisions in the digital asset ecosystem.",
-  },
+ {title:"Events and webinars",desc:"Market reviews, certification workshops, expert sessions and industry discussions.",detail:"Market reviews, certification workshops, expert sessions and industry discussions that keep you close to the markets and to your learning."},
+ {title:"Mentorship",desc:"Guidance and accountability from certified mentors with real market experience.",detail:"Learn from certified mentors with real market experience, who offer guidance, accountability and practical insight at every stage of your journey."},
+ {title:"Networking",desc:"Meet certified investors, advisors, traders and industry professionals, online and in person.",detail:"Connect with certified investors, advisors and traders, and with industry professionals, through online groups and in-person meet-ups."},
+ {title:"Train-the-Trainer",desc:"A path for our strongest learners to teach and mentor the next cohort.",detail:"Learners who show the strongest discipline and understanding can train to mentor and teach future cohorts and give back to the community that helped them grow."},
+ {title:"Learning centres (coming soon)",desc:"Community hubs that bring structured crypto learning beyond the big cities.",detail:"Community and learning hubs in Tier 2, Tier 3 and Tier 4 cities, bringing structured crypto education closer to home."},
 ] as const;
 
 export const pricing = {

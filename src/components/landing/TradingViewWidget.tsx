@@ -3,6 +3,26 @@ import { useTheme } from "../../hooks/use-theme";
 import { useIsMobile } from "@/hooks/use-media-query";
 
 export function TradingViewWidget() {
+  const [asset, setAsset] = useState("BTC");
+  return (
+    <div className="min-w-0">
+      <div className="mb-4 flex gap-2">
+        {["BTC", "ETH"].map((a) => (
+          <button
+            key={a}
+            aria-pressed={asset === a}
+            onClick={() => setAsset(a)}
+            className="rounded-full border border-border px-4 py-2 text-sm aria-pressed:bg-blue-600 aria-pressed:text-white"
+          >
+            {a}/USDT
+          </button>
+        ))}
+      </div>
+      <Chart key={asset} asset={asset} />
+    </div>
+  );
+}
+function Chart({ asset }: { asset: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { theme } = useTheme();
   const isMobile = useIsMobile();
@@ -32,7 +52,9 @@ export function TradingViewWidget() {
     const container = containerRef.current;
     if (!container) return;
 
-    const widgetDiv = container.querySelector(".tradingview-widget-container__widget");
+    const widgetDiv = container.querySelector(
+      ".tradingview-widget-container__widget",
+    );
     if (!widgetDiv) return;
 
     widgetDiv.innerHTML = "";
@@ -45,7 +67,7 @@ export function TradingViewWidget() {
       "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
     script.async = true;
     script.innerHTML = JSON.stringify({
-      allow_symbol_change: true,
+      allow_symbol_change: false,
       calendar: false,
       details: false,
       hide_side_toolbar: true,
@@ -57,7 +79,7 @@ export function TradingViewWidget() {
       locale: "en",
       save_image: true,
       style: "1",
-      symbol: "NASDAQ:AAPL",
+      symbol: "BINANCE:" + asset + "USDT",
       theme: isDark ? "dark" : "light",
       timezone: "Etc/UTC",
       backgroundColor: isDark ? "#08213F" : "#ffffff",
@@ -67,7 +89,7 @@ export function TradingViewWidget() {
       watchlist: [],
       withdateranges: false,
       compareSymbols: [],
-      studies: [],
+      studies: ["STD;SMA"],
       autosize: true,
     });
 
@@ -76,7 +98,7 @@ export function TradingViewWidget() {
     return () => {
       widgetDiv.innerHTML = "";
     };
-  }, [theme, shouldLoad]);
+  }, [theme, shouldLoad, asset]);
 
   return (
     <div
@@ -95,12 +117,16 @@ export function TradingViewWidget() {
       ) : null}
       <div className="tradingview-widget-copyright text-center text-xs text-muted-foreground py-1">
         <a
-          href="https://www.tradingview.com/symbols/NASDAQ-AAPL/"
+          href={
+            "https://www.tradingview.com/symbols/" +
+            asset +
+            "USDT/?exchange=BINANCE"
+          }
           rel="noopener nofollow"
           target="_blank"
           className="text-accent hover:underline"
         >
-          AAPL stock chart
+          {asset}/USDT chart
         </a>
         <span> by TradingView</span>
       </div>

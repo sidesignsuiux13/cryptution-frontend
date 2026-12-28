@@ -12,8 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiLearningRouteImport } from './routes/ai-learning'
+import { Route as CampusProgrammeRouteImport } from './routes/campus-programme'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ForProfessionalsRouteImport } from './routes/for-professionals'
 import { Route as LearningTracksRouteImport } from './routes/learning-tracks'
 import { Route as MarketIntelligenceRouteImport } from './routes/market-intelligence'
 import { Route as LegalDisclaimerRouteImport } from './routes/legal.disclaimer'
@@ -36,6 +38,11 @@ const AiLearningRoute = AiLearningRouteImport.update({
   path: '/ai-learning',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CampusProgrammeRoute = CampusProgrammeRouteImport.update({
+  id: '/campus-programme',
+  path: '/campus-programme',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CommunityRoute = CommunityRouteImport.update({
   id: '/community',
   path: '/community',
@@ -44,6 +51,11 @@ const CommunityRoute = CommunityRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForProfessionalsRoute = ForProfessionalsRouteImport.update({
+  id: '/for-professionals',
+  path: '/for-professionals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearningTracksRoute = LearningTracksRouteImport.update({
@@ -81,8 +93,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-learning': typeof AiLearningRoute
+  '/campus-programme': typeof CampusProgrammeRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
+  '/for-professionals': typeof ForProfessionalsRoute
   '/learning-tracks': typeof LearningTracksRoute
   '/market-intelligence': typeof MarketIntelligenceRoute
   '/legal/disclaimer': typeof LegalDisclaimerRoute
@@ -94,8 +108,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-learning': typeof AiLearningRoute
+  '/campus-programme': typeof CampusProgrammeRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
+  '/for-professionals': typeof ForProfessionalsRoute
   '/learning-tracks': typeof LearningTracksRoute
   '/market-intelligence': typeof MarketIntelligenceRoute
   '/legal/disclaimer': typeof LegalDisclaimerRoute
@@ -108,8 +124,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-learning': typeof AiLearningRoute
+  '/campus-programme': typeof CampusProgrammeRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
+  '/for-professionals': typeof ForProfessionalsRoute
   '/learning-tracks': typeof LearningTracksRoute
   '/market-intelligence': typeof MarketIntelligenceRoute
   '/legal/disclaimer': typeof LegalDisclaimerRoute
@@ -123,8 +141,10 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-learning'
+    | '/campus-programme'
     | '/community'
     | '/contact'
+    | '/for-professionals'
     | '/learning-tracks'
     | '/market-intelligence'
     | '/legal/disclaimer'
@@ -136,8 +156,10 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-learning'
+    | '/campus-programme'
     | '/community'
     | '/contact'
+    | '/for-professionals'
     | '/learning-tracks'
     | '/market-intelligence'
     | '/legal/disclaimer'
@@ -149,8 +171,10 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-learning'
+    | '/campus-programme'
     | '/community'
     | '/contact'
+    | '/for-professionals'
     | '/learning-tracks'
     | '/market-intelligence'
     | '/legal/disclaimer'
@@ -163,8 +187,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AiLearningRoute: typeof AiLearningRoute
+  CampusProgrammeRoute: typeof CampusProgrammeRoute
   CommunityRoute: typeof CommunityRoute
   ContactRoute: typeof ContactRoute
+  ForProfessionalsRoute: typeof ForProfessionalsRoute
   LearningTracksRoute: typeof LearningTracksRoute
   MarketIntelligenceRoute: typeof MarketIntelligenceRoute
   LegalDisclaimerRoute: typeof LegalDisclaimerRoute
@@ -196,6 +222,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AiLearningRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/campus-programme': {
+      id: '/campus-programme'
+      path: '/campus-programme'
+      fullPath: '/campus-programme'
+      preLoaderRoute: typeof CampusProgrammeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/community': {
       id: '/community'
       path: '/community'
@@ -208,6 +241,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-professionals': {
+      id: '/for-professionals'
+      path: '/for-professionals'
+      fullPath: '/for-professionals'
+      preLoaderRoute: typeof ForProfessionalsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learning-tracks': {
@@ -259,8 +299,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AiLearningRoute: AiLearningRoute,
+  CampusProgrammeRoute: CampusProgrammeRoute,
   CommunityRoute: CommunityRoute,
   ContactRoute: ContactRoute,
+  ForProfessionalsRoute: ForProfessionalsRoute,
   LearningTracksRoute: LearningTracksRoute,
   MarketIntelligenceRoute: MarketIntelligenceRoute,
   LegalDisclaimerRoute: LegalDisclaimerRoute,

@@ -23,10 +23,14 @@ export function Community() {
             className="mt-7 font-display font-normal leading-[1.02] tracking-tight"
             style={{ fontSize: "clamp(2.5rem, 5vw, 4.25rem)" }}
           >
-            More Than a Network. <span style={{ color: "#4A9FFF" }}>An Ecosystem.</span>
+            Learning does not stop at{" "}
+            <span style={{ color: "#4A9FFF" }}>certification.</span>
           </SplitHeading>
           <p className="mt-7 text-base font-normal leading-relaxed text-muted-foreground">
-          CrypTution is built on the belief that learning does not end with certification. The strongest participants are part of communities that learn together, grow together, and support one another through every market cycle.
+            People grow fastest when they learn with others who share their
+            goals. The CrypTution community brings investors, advisors, traders
+            and mentors together to keep learning, compare notes and back each
+            other through every market cycle.
           </p>
         </Reveal>
 
@@ -44,8 +48,12 @@ export function Community() {
                   <div className="card-image-overlay-soft absolute inset-0" />
                 </div>
                 <div className="p-7">
-                  <h3 className="font-display text-xl font-normal">{c.title}</h3>
-                  <p className="mt-3 text-sm font-normal text-muted-foreground">{c.desc}</p>
+                  <h3 className="font-display text-xl font-normal">
+                    {c.title}
+                  </h3>
+                  <p className="mt-3 text-sm font-normal text-muted-foreground">
+                    {c.desc}
+                  </p>
                 </div>
               </TiltCard>
             </Reveal>
@@ -55,9 +63,9 @@ export function Community() {
         <Reveal className="mt-10">
           <Link
             to="/community"
-            className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-5 py-2.5 text-xs font-normal uppercase tracking-[0.14em] text-accent hover:bg-accent/20"
+            className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-5 py-2.5 text-xs font-normal tracking-wide text-accent hover:bg-accent/20"
           >
-            Learn More <ArrowUpRight className="h-3.5 w-3.5" />
+            Explore the community <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </Reveal>
       </div>

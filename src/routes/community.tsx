@@ -1,156 +1,233 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { seoUrlMeta } from "@/lib/site";
-import { seo } from "@/lib/content";
-import { Calendar, Users, Network, Sparkles } from "lucide-react";
+import { communityCards, seo } from "@/lib/content";
+import {
+  Calendar,
+  Users,
+  Network,
+  GraduationCap,
+  MapPin,
+  Check,
+  ArrowUpRight,
+} from "lucide-react";
 import { PageShell, PageHero } from "@/components/landing/PageShell";
-import { Community } from "@/components/landing/Community";
-import { Reveal } from "@/components/landing/primitives/Reveal";
 import { SectionBadge } from "@/components/landing/primitives/SectionBadge";
-import { SplitHeading } from "@/components/landing/primitives/SplitHeading";
-
+import eventPhoto from "@/assets/community-events.jpg";
+import mentorPhoto from "@/assets/community-mentorship.jpg";
+const icons = [Calendar, Users, Network, GraduationCap, MapPin];
 const events = [
-  { date: "Monthly", title: "Market review webinars, certification workshops, and educational sessions designed to help participants stay connected to markets and continuous learning.", type: "Webinar" },
-  { date: "Quarterly", title: "Expert-led sessions featuring traders, industry leaders, technologists, and industry experts.", type: "Expert Session" },
-  { date: "Ongoing", title: "Ask-Me-Anything sessions with Certified Virtual Asset Traders (CVAT), Certified Virtual Asset Practitioners (CVAP), mentors, and ecosystem contributors.", type: "AMA" },
-  { date: "Future", title: "Annual CrypTution Summit, vision for national certification ceremony", type: "Summit" },
+  [
+    "Webinars",
+    "Monthly",
+    "Market reviews, certification workshops and learning sessions that keep you close to the markets and to your learning.",
+  ],
+  [
+    "Expert sessions",
+    "Quarterly",
+    "Sessions with traders, technologists and industry leaders on how the digital asset industry is changing and what it takes to work in it.",
+  ],
+  [
+    "AMAs",
+    "Ongoing",
+    "Ask-me-anything sessions with mentors, certified practitioners and people who work in the industry.",
+  ],
+  [
+    "CrypTution Summit",
+    "Coming soon",
+    "An annual gathering of the CrypTution community, with a national ceremony for newly certified learners.",
+  ],
 ];
-
-const initiatives = [
-  { icon: Users, title: "Mentorship Expansion", desc: "Expand access to certified mentors, specialist coaches, and Train-the-Trainer participants across learning pathways." },
-  { icon: Calendar, title: "Community Recognition", desc: "Introduce milestone-based recognition for learning achievements, certification progression, and contribution to the CrypTution ecosystem." },
-  { icon: Network, title: "Knowledge Sharing", desc: "Create opportunities for participants to contribute insights, educational content, and peer-learning experiences within the community." },
-  { icon: Sparkles, title: "BitDelta India Ecosystem Integration", desc: "Enable deeper engagement with the broader BitDelta India ecosystem through learning, mentorship, and future participant initiatives." },
+const support = [
+  "Your learning and progress, from your first course to certification",
+  "Putting what you learn into practice, with discipline",
+  "Risk management and decision-making",
+  "Your career and professional development",
+  "Building good habits and staying accountable",
 ];
-
+const next = [
+  [
+    "More mentors",
+    "More certified mentors, specialist coaches and Train-the-Trainer graduates, across every pathway.",
+  ],
+  [
+    "Community recognition",
+    "Recognition for milestones in your learning, your certification and what you give back to the community.",
+  ],
+  [
+    "Knowledge sharing",
+    "Ways for members to share insights, write learning content and run peer sessions.",
+  ],
+  [
+    "Closer ties with BitDelta India",
+    "More learning sessions, mentoring and events with the team at our exchange partner, BitDelta India.",
+  ],
+];
+const wrap = "mx-auto max-w-[1400px] px-6 md:px-10";
+const heading =
+  "mt-5 text-4xl md:text-5xl font-display tracking-tight text-balance";
+const copy = "mt-4 text-muted-foreground leading-relaxed";
+function Enquire({ topic, children }: { topic: string; children: string }) {
+  return (
+    <a
+      className="btn-primary inline-flex items-center justify-center gap-2 mt-7 max-w-full whitespace-normal text-center"
+      href={"/contact?topic=" + encodeURIComponent(topic)}
+    >
+      {children}
+      <ArrowUpRight size={18} className="shrink-0" />
+    </a>
+  );
+}
 function CommunityPage() {
   return (
     <PageShell>
       <PageHero
         eyebrow="Community"
-        title="A lifelong professional"
-        highlight="community."
-        subtitle="CrypTution brings together investors, advisors, traders, mentors, and learners within a structured ecosystem built on knowledge sharing, mentorship, accountability, and continuous learning."
-        actions={
-          <Link
-            to="/contact"
-            className="mt-8 inline-flex rounded-full border border-accent/30 bg-accent/10 px-6 py-3 text-xs font-normal uppercase tracking-[0.14em] text-accent hover:bg-accent/20"
-          >
-            Learn More
-          </Link>
-        }
+        title="A community for life,"
+        highlight="not just a course."
+        subtitle="CrypTution brings investors, advisors, traders, mentors and learners together around one idea: keep learning, share what you know and hold each other to a high standard."
       />
-
-      <section className="section-tone-white relative overflow-hidden">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-          <Reveal className="max-w-3xl">
-            <SectionBadge>Community Vision</SectionBadge>
-            <SplitHeading className="mt-6 font-display font-normal leading-[1.05] tracking-tight" style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)" }}>
-              More than a network. An <span style={{ color: "#4A9FFF" }}>ecosystem</span>.
-            </SplitHeading>
-            <p className="mt-6 text-base font-normal leading-relaxed text-muted-foreground">
-              Markets test more than knowledge. They test discipline, conviction, patience, and emotional resilience. CrypTution was built on the belief that no participant should navigate that journey alone. Through mentorship, community interactions, educational events, and the Train-the-Trainer programme, CrypTution creates a supportive ecosystem where participants learn together, grow together, and support one another through every stage of their journey. Built on shared learning, accountability, and continuous improvement, the CrypTution community enables participants to exchange knowledge, celebrate progress, and develop the discipline required for long-term success in the digital asset ecosystem.
-            </p>
-          </Reveal>
+      <section className="section-tone-white">
+        <div className={wrap}>
+          <div className="grid gap-8 lg:grid-cols-2 items-center">
+            <div>
+              <SectionBadge>Why Community Matters</SectionBadge>
+              <h2 className={heading}>
+                Nobody should face the markets{" "}
+                <span className="text-accent">alone.</span>
+              </h2>
+              <p className={copy}>
+                Markets test more than knowledge. They test discipline, patience
+                and nerve. Through mentorship, events, community groups and
+                Train-the-Trainer, CrypTution gives every learner people to
+                learn with, to check their thinking against and to celebrate
+                progress with. That is how good habits last.
+              </p>
+            </div>
+            <img
+              className="aspect-[16/9] w-full rounded-3xl object-cover"
+              src={eventPhoto}
+              alt=""
+            />
+          </div>
+          <h2 className="mt-16 text-3xl">What the Community Offers</h2>
+          <div className="mt-7 grid gap-5 md:grid-cols-6">
+            {communityCards.map((c, i) => {
+              const Icon = icons[i];
+              return (
+                <article
+                  key={c.title}
+                  className={
+                    "glass-card p-7 " +
+                    (i < 3 ? "md:col-span-2" : "md:col-span-3")
+                  }
+                >
+                  <Icon className="mb-5 text-accent" />
+                  <h3 className="text-xl font-medium">{c.title}</h3>
+                  <p className={copy}>{c.detail}</p>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
-
-      <Community />
-
-      <section className="section-tone-white relative overflow-hidden">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-          <Reveal className="max-w-2xl">
-            <SectionBadge>Events & Webinars</SectionBadge>
-            <SplitHeading className="mt-6 font-display font-normal leading-[1.05] tracking-tight" style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)" }}>
-              Learn <span style={{ color: "#4A9FFF" }}>together</span>.
-            </SplitHeading>
-          </Reveal>
-          <div className="mt-12 divide-y divide-border border-y border-border">
-            {events.map((e, i) => (
-              <Reveal key={e.title} delay={i * 0.05}>
-                <div className="grid grid-cols-[100px_1fr_auto] items-center gap-6 py-6">
-                  <span className="font-display text-lg font-normal text-accent">{e.date}</span>
-                  <p className="font-display text-lg font-normal text-foreground">{e.title}</p>
-                  <span className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs uppercase tracking-[0.14em] text-accent">{e.type}</span>
-                </div>
-              </Reveal>
+      <section id="events" className="section-tone-1">
+        <div className={wrap}>
+          <SectionBadge>Events &amp; Webinars</SectionBadge>
+          <h2 className={heading}>Learn together.</h2>
+          <div className="mt-9 divide-y divide-border border-y border-border">
+            {events.map(([title, date, desc]) => (
+              <div
+                className="grid items-center gap-3 py-6 lg:grid-cols-[1fr_0.7fr_2fr]"
+                key={title}
+              >
+                <h3 className="text-xl font-medium">{title}</h3>
+                <span className="w-fit rounded-full bg-accent/10 px-3 py-1 text-sm text-accent">
+                  {date}
+                </span>
+                <p className="text-muted-foreground">{desc}</p>
+              </div>
             ))}
           </div>
-          <Reveal className="mt-8">
-            <Link to="/contact" className="text-sm text-accent hover:text-foreground">
-              Register Your Interest for Upcoming Events →
-            </Link>
-          </Reveal>
+          <Enquire topic="Events and webinars">
+            Register your interest in upcoming events
+          </Enquire>
         </div>
       </section>
-
-      <section className="section-tone-1 relative overflow-hidden">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-          <Reveal className="max-w-2xl">
-            <SectionBadge>Mentorship Program</SectionBadge>
-            <p className="mt-6 text-base font-normal text-muted-foreground">
-              Guidance from those who have walked the path. Mentors are certified, performance-verified, and committed to helping participants progress through the Padho Seekho Badho journey. Participants are matched based on pathway, experience level, goals, and behavioural profile, ensuring mentorship remains relevant, practical, and outcome-oriented.
-            </p>
-            <p className="mt-6 text-sm font-normal text-muted-foreground">Areas of support include:</p>
-            <ul className="mt-3 space-y-2">
-              {[
-                "Learning and certification progression",
-                "Simulation performance and discipline",
-                "Risk management and decision-making",
-                "Career and professional development",
-                "Behavioural coaching and accountability",
-              ].map((item) => (
-                <li key={item} className="text-sm font-normal text-muted-foreground">
-                  · {item}
-                </li>
-              ))}
-            </ul>
-            <Link to="/contact" className="mt-6 inline-block text-sm text-accent hover:text-foreground">
-              Apply for Mentorship →
-            </Link>
-          </Reveal>
+      <section className="section-tone-white">
+        <div className={wrap}>
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <img
+              className="aspect-video w-full rounded-3xl object-cover lg:aspect-square"
+              loading="lazy"
+              src={mentorPhoto}
+              alt=""
+            />
+            <div>
+              <SectionBadge>Mentorship</SectionBadge>
+              <h2 className={heading}>
+                Guidance from people who have walked the path.
+              </h2>
+              <p className={copy}>
+                Our mentors are certified, experienced in the markets and
+                committed to helping you wherever you learn with us, whether
+                that is a certification pathway, a CryptoPedia course, a campus
+                programme or a programme at work. You are matched with a mentor
+                based on your goals, experience and learning style, so the
+                support you get fits where you are.
+              </p>
+              <p className="mt-6 font-semibold">Mentors can help you with:</p>
+              <ul className="mt-4 space-y-3">
+                {support.map((s) => (
+                  <li key={s} className="flex gap-3">
+                    <Check size={18} className="mt-1 shrink-0 text-accent" />
+                    {s}
+                  </li>
+                ))}
+              </ul>
+              <Enquire topic="Mentorship">Apply for mentorship</Enquire>
+            </div>
+          </div>
         </div>
       </section>
-
-      <section className="section-tone-white relative overflow-hidden">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-          <Reveal className="max-w-2xl">
-            <SectionBadge>Future Community Initiatives</SectionBadge>
-            <SplitHeading className="mt-6 font-display font-normal leading-[1.05] tracking-tight" style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)" }}>
-              Planned <span style={{ color: "#4A9FFF" }}>expansion</span>.
-            </SplitHeading>
-          </Reveal>
-          <div className="mt-14 grid gap-5 md:grid-cols-2">
-            {initiatives.map((it, i) => (
-              <Reveal key={it.title} delay={i * 0.08}>
-                <div className="glass-card h-full p-7 hover:border-primary/40">
-                  <div className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-accent ring-1 ring-inset ring-accent/20">
-                    <it.icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="font-display text-xl font-normal">{it.title}</h3>
-                  <p className="mt-3 text-sm font-normal leading-relaxed text-muted-foreground">{it.desc}</p>
-                </div>
-              </Reveal>
+      <section className="section-tone-1">
+        <div className={wrap}>
+          <SectionBadge>What’s Coming Next</SectionBadge>
+          <h2 className={heading}>Growing the community.</h2>
+          <div className="mt-10 grid gap-7 md:grid-cols-2">
+            {next.map(([title, text]) => (
+              <div className="border-l-2 border-accent pl-5" key={title}>
+                <h3 className="text-xl">{title}</h3>
+                <p className={copy}>{text}</p>
+              </div>
             ))}
           </div>
-          <Reveal className="mt-12">
-            <Link to="/contact" className="btn-primary hover:btn-primary-hover text-sm">
-              Learn More
-            </Link>
-          </Reveal>
+          <div className="mt-16 rounded-3xl bg-accent/10 px-5 py-12 text-center">
+            <h2 className="text-4xl">Be Part of It</h2>
+            <p className={copy}>
+              Join a community that learns the right way, together.
+            </p>
+            <Enquire topic="Community membership">Join the community</Enquire>
+          </div>
         </div>
       </section>
     </PageShell>
   );
 }
-
 export const Route = createFileRoute("/community")({
   head: () => {
     const { ogUrl, canonical } = seoUrlMeta("/community");
     return {
       meta: [
         { title: "Community | CrypTution" },
-        { name: "description", content: "Professional crypto trading community, mentorship, events, networking, and Train-the-Trainer in India." },
-        { name: "keywords", content: "crypto trading community India, crypto mentorship program" },
+        {
+          name: "description",
+          content:
+            "Professional crypto trading community, mentorship, events, networking, and Train-the-Trainer in India.",
+        },
+        {
+          name: "keywords",
+          content: "crypto trading community India, crypto mentorship program",
+        },
         { property: "og:title", content: "Community | CrypTution" },
         { property: "og:description", content: seo.defaultDescription },
         ogUrl,

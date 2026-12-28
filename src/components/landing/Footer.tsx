@@ -10,6 +10,8 @@ const cols: { title: string; links: { label: string; to: string }[] }[] = [
     links: [
       { label: "Home", to: "/" },
       { label: "Learning Tracks", to: "/learning-tracks" },
+      { label: "Campus Programme", to: "/campus-programme" },
+      { label: "For Professionals", to: "/for-professionals" },
       { label: "AI Learning", to: "/ai-learning" },
       { label: "Market Intelligence", to: "/market-intelligence" },
     ],

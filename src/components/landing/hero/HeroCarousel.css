@@ -336,3 +336,10 @@
     opacity: 1;
   }
 }
+
+/* Keep the longer questions above the carousel controls. */
+@media (min-width: 601px) {
+  .hero-carousel:is([data-slide="campus-programme"], [data-slide="professionals"]) .hero-carousel__title {
+    font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+  }
+}

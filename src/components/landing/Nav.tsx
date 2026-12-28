@@ -6,9 +6,10 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const links: { label: string; to: string }[] = [
-  { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Learning Tracks", to: "/learning-tracks" },
+  { label: "Campus Programme", to: "/campus-programme" },
+  { label: "For Professionals", to: "/for-professionals" },
   { label: "AI Learning", to: "/ai-learning" },
   { label: "Market Intelligence", to: "/market-intelligence" },
   { label: "Community", to: "/community" },
@@ -27,7 +28,7 @@ export function Nav() {
 
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth >= 1024) setOpen(false);
+      if (window.innerWidth >= 1280) setOpen(false);
     };
     window.addEventListener("resize", onResize, { passive: true });
     return () => window.removeEventListener("resize", onResize);
@@ -37,13 +38,13 @@ export function Nav() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 lg:bg-background/60 lg:backdrop-blur-xl">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 xl:bg-background/60 xl:backdrop-blur-xl">
         <nav className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
           <Link to="/" className="flex min-w-0 items-center" onClick={closeMenu}>
             <BrandLogo className="h-7 w-auto max-w-[148px] sm:h-8 sm:max-w-[170px]" />
           </Link>
 
-          <ul className="hidden items-center gap-6 lg:flex xl:gap-7">
+          <ul className="hidden items-center gap-4 whitespace-nowrap xl:flex">
             {links.map((l) => (
               <li key={l.to}>
                 <Link
@@ -74,7 +75,7 @@ export function Nav() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               onClick={() => setOpen((prev) => !prev)}
-              className="grid h-9 w-9 place-items-center rounded-lg border border-border text-foreground transition-colors hover:border-accent/40 lg:hidden"
+              className="grid h-9 w-9 place-items-center rounded-lg border border-border text-foreground transition-colors hover:border-accent/40 xl:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -86,14 +87,14 @@ export function Nav() {
         <button
           type="button"
           aria-label="Close menu overlay"
-          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+          className="fixed inset-0 z-40 bg-black/50 xl:hidden"
           onClick={closeMenu}
         />
       ) : null}
 
       <div
         className={cn(
-          "fixed inset-x-0 top-14 z-[60] border-b border-border bg-background shadow-lg transition-[opacity,visibility,transform] duration-200 sm:top-16 lg:hidden",
+          "fixed inset-x-0 top-14 z-[60] border-b border-border bg-background shadow-lg transition-[opacity,visibility,transform] duration-200 sm:top-16 xl:hidden",
           open
             ? "visible translate-y-0 opacity-100"
             : "invisible -translate-y-2 opacity-0 pointer-events-none",

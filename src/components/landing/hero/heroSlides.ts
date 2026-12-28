@@ -1,3 +1,5 @@
+import marketImage from "@/assets/trader image.png";
+import professionalImage from "@/assets/invst image.png";
 import lmsImage from "@/assets/LMS 1.png";
 import simulatorImage from "@/assets/simulator 1.png";
 import knowledgePartnerImage from "@/assets/Knowledge partner network 1.png";
@@ -26,11 +28,10 @@ export const HERO_CROSSFADE_MS = 450;
 export const heroSlides: HeroSlide[] = [
   {
     id: "lms",
-    label: "LMS",
+    label: "LEARNING TRACKS",
     title: "Build your crypto foundations",
-    titleLines: ["Build your", "crypto", "foundations"],
     subtitle:
-      "Work through structured lessons on digital assets, blockchain, and risk at your own pace.",
+      "Certified programmes for investors, advisors and traders. Study at your own pace and earn your certificate only once you pass the exam.",
     cta: "Explore learning tracks",
     href: "#certification-levels",
     image: lmsImage,
@@ -38,57 +39,79 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: "simulation-engine",
-    label: "Simulation Engine",
-    title: "Practise before you trade",
+    label: "SIMULATION",
+    title: "Practice before you trade",
     subtitle:
-      "Test your decisions in simulated markets and learn from the outcomes without putting real money at risk.",
-    cta: "Explore the learning framework",
+      "Test your decisions in simulated markets and learn from the results, without putting real money at risk.",
+    cta: "See how it works",
     href: "#framework",
     image: simulatorImage,
     objectPosition: "right center",
   },
   {
+    id: "real-markets",
+    label: "REAL MARKETS",
+    title: "Ready? Now do it for real",
+    subtitle:
+      "Once you are certified, step into live markets with our exchange partner, BitDelta India, and keep learning alongside a closed community of fellow learners.",
+    cta: "Start your journey",
+    href: "https://seekho.cryptution.com/register",
+    image: marketImage,
+    objectPosition: "center center",
+  },
+  {
+    id: "cryptopedia",
+    label: "CRYPTOPEDIA",
+    title: "A little crypto learning goes a long way",
+    subtitle:
+      "Short, certified courses on one subject at a time, from Bitcoin basics to crypto tax in India. Finish one in about 90 minutes.",
+    cta: "Browse CryptoPedia",
+    href: "#contact",
+    image: cryptoPediaImage,
+    objectPosition: "72% center",
+  },
+  {
+    id: "campus-programme",
+    label: "CAMPUS PROGRAMME",
+    title: "Your students are already investing. Who taught them?",
+    subtitle:
+      "Industry-led VDA education for colleges and universities, taught live by people who work in the markets.",
+    cta: "Partner with us",
+    href: "/campus-programme",
+    image: centreOfExcellenceImage,
+    objectPosition: "32% center",
+  },
+  {
+    id: "professionals",
+    label: "FOR PROFESSIONALS",
+    title: "Your clients are asking about crypto. Are you ready?",
+    subtitle:
+      "Certification for wealth advisors, distributors and finance professionals who want to answer client questions on digital assets with confidence.",
+    cta: "Explore professional programmes",
+    href: "/for-professionals",
+    image: professionalImage,
+    objectPosition: "center center",
+  },
+  {
     id: "knowledge-partner-network",
-    label: "Knowledge Partner Network",
+    label: "KNOWLEDGE PARTNER NETWORK",
     title: "Learn from people in the field",
     subtitle:
-      "Connect with educators and industry practitioners who bring academic and market perspectives to digital asset learning.",
-    cta: "Explore the community",
+      "Educators and market practitioners who bring classroom rigour and real market experience to every session.",
+    cta: "Meet the network",
     href: "#community",
     image: knowledgePartnerImage,
     objectPosition: "72% center",
   },
   {
     id: "webinars",
-    label: "Webinars",
+    label: "WEBINARS",
     title: "Bring your questions to the experts",
     subtitle:
-      "Explore digital asset topics, discuss market developments, and ask questions in live sessions.",
-    cta: "Explore events and webinars",
+      "Live sessions on digital asset topics and market developments, where you can put your questions to people who work in the markets.",
+    cta: "See upcoming sessions",
     href: "#community",
     image: webinarImage,
     objectPosition: "72% center",
-  },
-  {
-    id: "cryptopedia",
-    label: "CryptoPedia",
-    title: "A little crypto learning goes a long way",
-    subtitle:
-      "Get to grips with one topic at a time through short, mobile-friendly lessons, including WhatsApp courses.",
-    cta: "Ask about short courses",
-    href: "#contact",
-    image: cryptoPediaImage,
-    objectPosition: "72% center",
-  },
-  {
-    id: "centre-of-excellence",
-    label: "Centre of Excellence",
-    title: "Learn together. Put it into practice.",
-    subtitle:
-      "Develop practical skills through guided workshops, hands-on exercises, and conversations with peers.",
-    cta: "Ask about learning centres",
-    href: "#contact",
-    image: centreOfExcellenceImage,
-    objectPosition: "32% center",
   },
 ];

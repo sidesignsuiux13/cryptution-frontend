@@ -1,343 +1,231 @@
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { ChevronDown, Mail, Send, ArrowUpRight } from "lucide-react";
-import { z } from "zod";
-import { toast } from "sonner";
-import {
-  contactInterests,
-  contactObjectives,
-  contactPlaceholder,
-  learningTracks,
-} from "@/lib/content";
-import { getAnalyticsIdentity, trackEnquiryStarted, trackEnquirySubmitted } from "@/lib/analytics/events";
-import { cn } from "@/lib/utils";
-import { Reveal } from "./primitives/Reveal";
+import { useState } from "react";
+import { Mail, Phone, ArrowUpRight } from "lucide-react";
 import { SectionBadge } from "./primitives/SectionBadge";
-import { SplitHeading } from "./primitives/SplitHeading";
 
-const inputClassName =
-  "themed-input w-full rounded-lg px-4 py-3 text-sm font-normal text-foreground placeholder:text-muted-foreground/60 outline-none transition-colors focus:themed-input-focus focus:border-accent/60";
+const audiences = [
+  {
+    name: "Learners",
+    description:
+      "Help choosing a LMS certification pathway, a CryptoPedia course or an upcoming event.",
+    topics: [
+      "LMS certification pathway",
+      "CryptoPedia",
+      "Events and webinars",
+      "Mentorship",
+      "Community membership",
+    ],
+  },
+  {
+    name: "Colleges and universities",
+    description: "Programmes for your students through our Campus Programme.",
+    topics: [
+      "Campus Programme",
+      "Workshops and masterclasses",
+      "Student certification",
+    ],
+  },
+  {
+    name: "Firms and professionals",
+    description:
+      "Programmes for wealth managers, advisors, family offices, banks and corporates.",
+    topics: [
+      "Professional programmes",
+      "Professional certification",
+      "Team training",
+      "Custom programmes",
+    ],
+  },
+  {
+    name: "Partnerships and media",
+    description: "Collaborations, events and press enquiries.",
+    topics: ["Collaboration", "Event partnership", "Press enquiry"],
+  },
+];
 
-type MultiSelectProps = {
-  options: readonly string[];
-  value: string[];
-  onChange: (value: string[]) => void;
-  placeholder: string;
-};
-
-function MultiSelect({ options, value, onChange, placeholder }: Readonly<MultiSelectProps>) {
-  const [open, setOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const toggleOption = (option: string) => {
-    onChange(value.includes(option) ? value.filter((item) => item !== option) : [...value, option]);
-  };
-
-  const displayValue =
-    value.length === 0 ? placeholder : value.length === 1 ? value[0] : `${value.length} selected`;
-
-  return (
-    <div ref={containerRef} className="relative">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-haspopup="listbox"
-        onClick={() => setOpen((prev) => !prev)}
-        className={cn(inputClassName, "flex items-center justify-between gap-3 text-left")}
-      >
-        <span className={cn("truncate", value.length === 0 && "text-muted-foreground/60")}>{displayValue}</span>
-        <ChevronDown className={cn("h-4 w-4 shrink-0 opacity-60 transition-transform", open && "rotate-180")} />
-      </button>
-      {open ? (
-        <div
-          role="listbox"
-          aria-multiselectable
-          className="absolute z-20 mt-2 max-h-60 w-full overflow-y-auto rounded-lg border border-white/10 bg-card p-2 shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
-        >
-          {options.map((option) => {
-            const checked = value.includes(option);
-            return (
-              <label
-                key={option}
-                className={cn(
-                  "flex cursor-pointer items-start gap-3 rounded-md px-3 py-2.5 text-sm font-normal leading-snug transition-colors",
-                  checked ? "bg-accent/10 text-foreground" : "text-muted-foreground hover:bg-white/5 hover:text-foreground",
-                )}
-              >
-                <span
-                  className={cn(
-                    "mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors",
-                    checked ? "border-accent bg-accent" : "border-white/30 bg-transparent",
-                  )}
-                >
-                  {checked ? (
-                    <svg viewBox="0 0 10 8" className="h-2.5 w-2.5 fill-white" aria-hidden>
-                      <path
-                        d="M1 4l2.5 2.5L9 1"
-                        stroke="white"
-                        strokeWidth="1.5"
-                        fill="none"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  ) : null}
-                </span>
-                <input
-                  type="checkbox"
-                  className="sr-only"
-                  checked={checked}
-                  onChange={() => toggleOption(option)}
-                />
-                {option}
-              </label>
-            );
-          })}
-        </div>
-      ) : null}
-    </div>
+const field =
+  "themed-input mt-2 w-full min-w-0 rounded-lg border border-border px-4 py-3 text-base font-normal text-foreground focus:border-accent";
+export function Contact({ standalone = false }: { standalone?: boolean }) {
+  const initial = standalone
+    ? new URLSearchParams(window.location.search).get("topic")
+    : null;
+  const [audience, setAudience] = useState(
+    audiences.find((a) => a.topics.includes(initial ?? ""))?.name ?? "",
   );
-}
-
-const schema = z.object({
-  name: z.string().trim().min(1, "Full name is required").max(100),
-  email: z.string().trim().email("Enter a valid email").max(255),
-  phone: z.string().trim().min(10, "Enter a valid phone number").max(20),
-  city: z.string().trim().min(1, "City is required").max(100),
-  track: z.string().min(1, "Select a learning track"),
-  interests: z.array(z.string()).min(1, "Select what you are interested in"),
-  objectives: z.array(z.string()).min(1, "Select your primary objective"),
-  message: z.string().trim().min(10, "Message must be at least 10 characters").max(2000),
-});
-
-const emptyForm = {
-  name: "",
-  email: "",
-  phone: "",
-  city: "",
-  track: "",
-  message: "",
-};
-
-export function Contact() {
-  const [form, setForm] = useState(emptyForm);
-  const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
-  const [selectedObjectives, setSelectedObjectives] = useState<string[]>([]);
-  const [submitting, setSubmitting] = useState(false);
-  const { pageName } = getAnalyticsIdentity();
-
-  const handleEnquiryStarted = () => {
-    trackEnquiryStarted({
-      sourcePage: pageName,
-      trackInterest: form.track,
-    });
-  };
-
-  const onSubmit = (e: React.FormEvent) => {
+  const active = audiences.find((a) => a.name === audience);
+  const [topic, setTopic] = useState(
+    active?.topics.includes(initial ?? "") ? (initial ?? "") : "",
+  );
+  const email =
+    topic === "Campus Programme" || topic === "Professional programmes"
+      ? "connect@cryptution.com"
+      : "hello@cryptution.com";
+  const Heading = standalone ? "h1" : "h2";
+  function draft(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const parsed = schema.safeParse({
-      ...form,
-      interests: selectedInterests,
-      objectives: selectedObjectives,
-    });
-    if (!parsed.success) {
-      toast.error(parsed.error.issues[0]?.message ?? "Please check your inputs");
-      return;
-    }
-    setSubmitting(true);
-    setTimeout(() => {
-      trackEnquirySubmitted({
-        fullName: parsed.data.name,
-        email: parsed.data.email,
-        phone: parsed.data.phone,
-        city: parsed.data.city,
-        learningTrack: parsed.data.track,
-        enquiryType: [...parsed.data.interests, ...parsed.data.objectives].join(", "),
-      });
-      setSubmitting(false);
-      toast.success("Thank you, we will respond to your enquiry shortly.");
-      setForm(emptyForm);
-      setSelectedInterests([]);
-      setSelectedObjectives([]);
-    }, 700);
-  };
-
+    const data = new FormData(e.currentTarget);
+    const subject = "CrypTution | " + audience + " | " + data.get("Topic");
+    const body = Array.from(data.entries())
+      .filter(([, value]) => value)
+      .map(([key, value]) => key + ": " + value)
+      .join("\n");
+    window.location.href =
+      "mailto:" +
+      email +
+      "?subject=" +
+      encodeURIComponent(subject) +
+      "&body=" +
+      encodeURIComponent(body);
+  }
   return (
-    <section id="contact" className="section-tone-white relative overflow-hidden">
-      <div className="mx-auto grid max-w-[1400px] gap-16 px-6 md:px-10 lg:grid-cols-[45fr_55fr] lg:gap-24">
-        <Reveal className="lg:sticky lg:top-32 lg:self-start">
+    <section id="contact" className="section-tone-white">
+      <div className="mx-auto grid max-w-[1400px] gap-10 px-6 md:px-10 lg:grid-cols-2 lg:gap-16">
+        <div>
           <SectionBadge>Contact</SectionBadge>
-          <SplitHeading
-            className="mt-7 font-display font-normal leading-[1.02] tracking-tight"
-            style={{ fontSize: "clamp(2.5rem, 5vw, 4.25rem)" }}
-          >
-            Take the <span style={{ color: "#4A9FFF" }}>first step</span>.
-          </SplitHeading>
-          <p className="mt-7 max-w-md text-base font-normal leading-relaxed text-muted-foreground">
-            Our team will guide you to the right learning track, Certified Virtual Asset Investor (CVAI), Certified Virtual Asset Practitioner (CVAP),
-            or Certified Virtual Asset Trader (CVAT).
+          <Heading className="mt-6 text-5xl font-display tracking-tight md:text-6xl">
+            Take the <span className="text-accent">first step.</span>
+          </Heading>
+          <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">
+            Whether you want to start learning, bring CrypTution to your campus
+            or train your team, we will point you in the right direction.
           </p>
-          <a
-            href={`mailto:${contactPlaceholder.email}`}
-            className="mt-8 inline-flex items-center gap-2 text-sm font-normal text-accent hover:text-foreground"
-          >
-            <Mail className="h-4 w-4" /> {contactPlaceholder.email}
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-          <p className="mt-4 text-xs font-normal text-muted-foreground">{contactPlaceholder.note}</p>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <motion.form
-            onSubmit={onSubmit}
-            onFocusCapture={handleEnquiryStarted}
-            className="glass-card p-7 md:p-10"
-            whileHover={{ y: -2 }}
-          >
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label className="mb-2 block text-xs font-normal uppercase tracking-[0.16em] text-muted-foreground">
-                  Full Name
-                </label>
-                <input
-                  className={inputClassName}
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Your full name"
-                  maxLength={100}
-                />
+          <dl className="my-8 space-y-5">
+            {audiences.map((a) => (
+              <div key={a.name}>
+                <dt className="font-semibold">{a.name}</dt>
+                <dd className="mt-1 text-muted-foreground">{a.description}</dd>
               </div>
-              <div>
-                <label className="mb-2 block text-xs font-normal uppercase tracking-[0.16em] text-muted-foreground">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  className={inputClassName}
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="you@domain.com"
-                  maxLength={255}
-                />
-              </div>
-            </div>
-            <div className="mt-5 grid gap-5 sm:grid-cols-2">
-              <div>
-                <label className="mb-2 block text-xs font-normal uppercase tracking-[0.16em] text-muted-foreground">
-                  Phone Number
-                </label>
-                <input
-                  type="tel"
-                  className={inputClassName}
-                  value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  placeholder="+91"
-                  maxLength={20}
-                />
-              </div>
-              <div>
-                <label className="mb-2 block text-xs font-normal uppercase tracking-[0.16em] text-muted-foreground">
-                  City
-                </label>
-                <input
-                  className={inputClassName}
-                  value={form.city}
-                  onChange={(e) => setForm({ ...form, city: e.target.value })}
-                  placeholder="Your city"
-                  maxLength={100}
-                />
-              </div>
-            </div>
-            <div className="mt-5">
-              <label className="mb-2 block text-xs font-normal uppercase tracking-[0.16em] text-muted-foreground">
-                Learning Track of Interest
-              </label>
-              <div className="relative">
-                <select
-                  className={cn(
-                    inputClassName,
-                    "appearance-none pr-10",
-                    !form.track && "text-muted-foreground/60",
-                  )}
-                  value={form.track}
-                  onChange={(e) => setForm({ ...form, track: e.target.value })}
-                >
-                  <option value="">Select a track</option>
-                  {learningTracks.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown
-                  aria-hidden
-                  className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 shrink-0 opacity-60"
-                />
-              </div>
-            </div>
-
-            <div className="mt-5 grid gap-5 sm:grid-cols-2">
-              <div>
-                <label className="mb-2 block text-xs font-normal uppercase tracking-[0.16em] text-muted-foreground">
-                  What are you interested in?
-                </label>
-                <MultiSelect
-                  options={contactInterests}
-                  value={selectedInterests}
-                  onChange={setSelectedInterests}
-                  placeholder="Select interests"
-                />
-              </div>
-              <div>
-                <label className="mb-2 block text-xs font-normal uppercase tracking-[0.16em] text-muted-foreground">
-                  What is your primary objective?
-                </label>
-                <MultiSelect
-                  options={contactObjectives}
-                  value={selectedObjectives}
-                  onChange={setSelectedObjectives}
-                  placeholder="Select objectives"
-                />
-              </div>
-            </div>
-
-            <div className="mt-5">
-              <label className="mb-2 block text-xs font-normal uppercase tracking-[0.16em] text-muted-foreground">
-                Message / Enquiry
-              </label>
-              <textarea
-                rows={5}
-                className={inputClassName + " resize-none"}
-                value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
-                placeholder="Tell us about your goals…"
-                maxLength={2000}
-              />
-            </div>
-            <p className="mt-4 text-xs font-normal text-muted-foreground">
-              Your data will only be used to respond to your enquiry and will not be shared with
-              third parties.
-            </p>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="mt-7 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-6 py-3 text-xs font-normal uppercase tracking-[0.16em] text-white shadow-[0_8px_30px_rgba(30,99,255,0.35)] transition-transform hover:translate-y-[-1px] disabled:opacity-60"
+            ))}
+          </dl>
+          <div className="flex flex-wrap gap-5 text-accent">
+            <a className="flex items-center gap-2" href={"mailto:" + email}>
+              <Mail size={17} />
+              {email}
+            </a>
+            <a className="flex items-center gap-2" href="tel:+918828296716">
+              <Phone size={17} />
+              +91 88282 96716
+            </a>
+          </div>
+        </div>
+        <form
+          onSubmit={draft}
+          className="glass-card grid min-w-0 content-start gap-5 p-5 text-sm font-medium sm:grid-cols-2 md:p-8"
+        >
+          <label>
+            Full name
+            <input
+              className={field}
+              name="Name"
+              autoComplete="name"
+              required
+              pattern=".*\S.*"
+              maxLength={100}
+            />
+          </label>
+          <label>
+            Email address
+            <input
+              className={field}
+              name="Email"
+              type="email"
+              autoComplete="email"
+              required
+              maxLength={255}
+            />
+          </label>
+          <label>
+            Phone number (optional)
+            <input
+              className={field}
+              name="Phone"
+              type="tel"
+              autoComplete="tel"
+              maxLength={20}
+            />
+          </label>
+          <label>
+            City (optional)
+            <input
+              className={field}
+              name="City"
+              autoComplete="address-level2"
+              maxLength={100}
+            />
+          </label>
+          <label className="sm:col-span-2">
+            Who is this enquiry for?
+            <select
+              className={field}
+              name="Audience"
+              required
+              value={audience}
+              onChange={(e) => {
+                setAudience(e.target.value);
+                setTopic("");
+              }}
             >
-              {submitting ? "Submitting…" : "Submit Enquiry"} <Send className="h-3.5 w-3.5" />
-            </button>
-          </motion.form>
-        </Reveal>
+              <option value="">Select an audience</option>
+              {audiences.map((a) => (
+                <option key={a.name}>{a.name}</option>
+              ))}
+            </select>
+          </label>
+          {active && active !== audiences[0] && (
+            <label className="sm:col-span-2">
+              {active.name === "Colleges and universities"
+                ? "College or university"
+                : "Organisation"}{" "}
+              (optional)
+              <input
+                name="Organisation"
+                autoComplete="organization"
+                className={field}
+                maxLength={150}
+              />
+            </label>
+          )}
+          <label className="sm:col-span-2">
+            What can we help with?
+            <select
+              key={audience}
+              className={field}
+              required
+              disabled={!active}
+              name="Topic"
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+            >
+              <option value="">
+                {active ? "Choose a topic" : "Select an audience first"}
+              </option>
+              {active?.topics.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+              <option>Other</option>
+            </select>
+          </label>
+          <label className="sm:col-span-2">
+            Message
+            <textarea
+              className={field}
+              rows={4}
+              name="Message"
+              required
+              maxLength={1500}
+              placeholder="Tell us what you’d like to know…"
+            />
+          </label>
+          <p className="sm:col-span-2 text-xs text-muted-foreground">
+            Review and send your enquiry in your email app. If it doesn’t open,
+            email {email} directly.
+          </p>
+          <button
+            type="submit"
+            className="btn-primary flex items-center justify-center gap-2 sm:col-span-2"
+          >
+            Open email draft <ArrowUpRight size={16} />
+          </button>
+        </form>
       </div>
     </section>
   );

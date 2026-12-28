@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 150" fill="none">
+ <defs>
+  <linearGradient id="glass" x2="1" y2=".24">
+   <stop stop-color="#598ac2"/><stop offset=".17" stop-color="#def1ff"/><stop offset=".33" stop-color="#4477ac"/><stop offset=".61" stop-color="#95c6f7"/><stop offset=".78" stop-color="#345786"/><stop offset="1" stop-color="#badfff"/>
+  </linearGradient>
+  <g id="pan" stroke="#99c4ef" stroke-width="1.4" stroke-linejoin="round">
+   <path d="M0 35 -27 88H27L0 35V88"/>
+   <path fill="url(#glass)" d="M-28 88Q0 123 28 88Z"/>
+   <ellipse cy="88" rx="28" ry="2" fill="#244974"/>
+   <circle cy="35" r="3" fill="url(#glass)"/>
+  </g>
+ </defs>
+ <use href="#pan" x="35"/><use href="#pan" x="145"/>
+ <g fill="url(#glass)" stroke="#83b3e1">
+  <path d="M85 31H95L96 109L103 119H77L84 109Z"/>
+  <path d="M35 34Q65 32 90 22Q115 32 145 34V38Q119 39 90 31Q61 39 35 38Z"/>
+  <circle cx="90" cy="28" r="8"/><circle cx="90" cy="15" r="5"/>
+  <rect x="70" y="118" width="40" height="6" rx="3"/><rect x="61" y="124" width="58" height="6" rx="3"/>
+ </g>
+</svg>
