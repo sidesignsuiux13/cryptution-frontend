@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, Phone, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, ArrowUpRight } from "@/components/icons";
 import { SectionBadge } from "./primitives/SectionBadge";
 
 const audiences = [
@@ -9,6 +9,7 @@ const audiences = [
       "Help choosing a LMS certification pathway, a CryptoPedia course or an upcoming event.",
     topics: [
       "LMS certification pathway",
+      "CVAT waitlist",
       "CryptoPedia",
       "Events and webinars",
       "Mentorship",
@@ -55,10 +56,14 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
   const [topic, setTopic] = useState(
     active?.topics.includes(initial ?? "") ? (initial ?? "") : "",
   );
-  const email =
-    topic === "Campus Programme" || topic === "Professional programmes"
-      ? "connect@cryptution.com"
-      : "hello@cryptution.com";
+  const email = [
+    "Campus Programme",
+    "Professional programmes",
+    "CVAT waitlist",
+    "CryptoPedia",
+  ].includes(topic)
+    ? "connect@cryptution.com"
+    : "hello@cryptution.com";
   const Heading = standalone ? "h1" : "h2";
   function draft(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -77,8 +82,8 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
       encodeURIComponent(body);
   }
   return (
-    <section id="contact" className="section-tone-white">
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-6 md:px-10 lg:grid-cols-2 lg:gap-16">
+    <section id="contact" className={standalone ? "section-tone-1" : "section-tone-white"}>
+      <div className="page-gutters grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
           <SectionBadge>Contact</SectionBadge>
           <Heading className="mt-6 text-5xl font-display tracking-tight md:text-6xl">
@@ -98,11 +103,11 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
           </dl>
           <div className="flex flex-wrap gap-5 text-accent">
             <a className="flex items-center gap-2" href={"mailto:" + email}>
-              <Mail size={17} />
+              <Mail width={17} height={17} />
               {email}
             </a>
             <a className="flex items-center gap-2" href="tel:+918828296716">
-              <Phone size={17} />
+              <Phone width={17} height={17} />
               +91 88282 96716
             </a>
           </div>
@@ -223,7 +228,7 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
             type="submit"
             className="btn-primary flex items-center justify-center gap-2 sm:col-span-2"
           >
-            Open email draft <ArrowUpRight size={16} />
+            Open email draft <ArrowUpRight width={16} height={16} />
           </button>
         </form>
       </div>

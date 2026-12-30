@@ -1,9 +1,15 @@
-import { motion, type Variants } from "framer-motion";
-import { Children, cloneElement, isValidElement, type CSSProperties, type ReactNode } from "react";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 
 const container: Variants = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.14, delayChildren: 0.05 } },
+  visible: { transition: { staggerChildren: 0.065, delayChildren: 0.05 } },
 };
 
 const word: Variants = {
@@ -11,7 +17,7 @@ const word: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 1.6, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.78, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -33,8 +39,15 @@ function splitNode(node: ReactNode, path = "root"): ReactNode {
       });
     }
     if (isValidElement(child)) {
-      const inner = splitNode((child.props as { children?: ReactNode }).children, `${path}-${index}`);
-      return cloneElement(child, { key: child.key ?? `${path}-node-${index}` }, inner);
+      const inner = splitNode(
+        (child.props as { children?: ReactNode }).children,
+        `${path}-${index}`,
+      );
+      return cloneElement(
+        child,
+        { key: child.key ?? `${path}-node-${index}` },
+        inner,
+      );
     }
     return child;
   });
@@ -53,12 +66,13 @@ export function SplitHeading({
   style?: CSSProperties;
   children: ReactNode;
 }) {
+  const reduced = useReducedMotion();
   const M = motion[as];
   return (
     <M
       className={className}
       style={style}
-      initial="hidden"
+      initial={reduced ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
       variants={container}

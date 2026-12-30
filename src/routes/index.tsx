@@ -11,7 +11,6 @@ import { IntelligenceRobot } from "@/components/landing/IntelligenceRobot";
 import { Markets } from "@/components/landing/Markets";
 import { Community } from "@/components/landing/Community";
 import { Pricing } from "@/components/landing/Pricing";
-import { HomeFinalCTA } from "@/components/landing/HomeFinalCTA";
 import { FAQ } from "@/components/landing/FAQ";
 import { Contact } from "@/components/landing/Contact";
 import { Footer } from "@/components/landing/Footer";
@@ -45,10 +44,9 @@ function Index() {
       <Markets />
       <Community />
       <Pricing />
-      <HomeFinalCTA />
       <FAQ />
       <Contact />
-      <Footer />
+      <Footer showSignup={false} />
     </main>
   );
 }

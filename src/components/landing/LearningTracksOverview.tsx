@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/icons";
 import { trackCards } from "@/lib/content";
 import investorImg from "@/assets/invst image.png";
 import cwpImg from "@/assets/seekho-strategist.jpg";
@@ -26,14 +26,14 @@ const slides = [
 export function LearningTracksOverview() {
   return (
     <section id="learning-tracks" className="section-tone-1 relative overflow-hidden">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <div className="page-gutters">
         <Reveal className="max-w-2xl">
           <SectionBadge>Learning Tracks</SectionBadge>
           <SplitHeading
             className="mt-7 font-display font-normal leading-[1.02] tracking-tight"
             style={{ fontSize: "clamp(2.5rem, 5vw, 4.25rem)" }}
           >
-            Find your <span style={{ color: "#4A9FFF" }}>pathway</span>.
+            Find your <span className="text-accent">pathway</span>.
           </SplitHeading>
           <p className="mt-7 text-base font-normal leading-relaxed text-muted-foreground">
             Three learner tracks. One professional development ecosystem, progression earned through

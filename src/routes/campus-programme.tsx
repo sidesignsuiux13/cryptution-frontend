@@ -8,7 +8,7 @@ import {
   ClipboardList,
   Mail,
   Phone,
-} from "lucide-react";
+} from "@/components/icons";
 import { PageShell } from "@/components/landing/PageShell";
 import { SectionBadge } from "@/components/landing/primitives/SectionBadge";
 import { seoUrlMeta } from "@/lib/site";
@@ -41,7 +41,7 @@ const benefits = [
     body: "A value-added, industry-linked course, with a cohort report after every programme.",
   },
 ];
-const wrap = "mx-auto max-w-[1400px] px-6 md:px-10";
+const wrap = "page-gutters";
 const heading = "font-display text-balance text-4xl tracking-tight md:text-5xl";
 const button =
   "btn-primary mt-8 inline-flex items-center justify-center gap-3 text-sm";
@@ -60,12 +60,12 @@ function CampusProgramme() {
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_5rem,#071d38_18rem)] md:bg-[linear-gradient(90deg,#071d38_2%,rgba(7,29,56,.94)_35%,rgba(7,29,56,.74)_55%,transparent_82%)]" />
         <div className={wrap}>
           <div className="pb-14 pt-52 md:w-[66%] md:py-24 lg:py-28">
-            <p className="text-xs font-semibold uppercase tracking-[.18em] text-blue-200">
+            <p className="sr-only">
               Campus Programme
             </p>
             <h1 className="mt-6 text-balance font-display text-[clamp(2.45rem,5vw,4.8rem)] leading-[1.04] tracking-tight">
-              Your students are already investing in crypto.{" "}
-              <span className="text-[#66b6ff]">Who taught them?</span>
+              The lesson is already happening,{" "}
+              <span className="text-[var(--brand-on-navy)]">without you</span>
             </h1>
             <p className="mt-7 max-w-xl leading-relaxed text-blue-50 md:text-lg">
               Many young Indians open a crypto app long before anyone explains
@@ -75,19 +75,18 @@ function CampusProgramme() {
               name.
             </p>
             <a href={enquiry} className={button}>
-              Partner with CrypTution <ArrowUpRight size={18} />
+              Partner with CrypTution <ArrowUpRight width={18} height={18} />
             </a>
           </div>
         </div>
       </section>
-      <section className="section-tone-white">
+      <section className="section-tone-1">
         <div className={wrap}>
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-            <article className="space-y-5 leading-relaxed text-muted-foreground">
-              <h2 className={heading + " text-foreground"}>
-                The lesson is already happening,{" "}
-                <span className="text-accent">without you</span>
-              </h2>
+          <h2 className={heading}>
+            Lead now, or <span className="text-accent">catch up later</span>
+          </h2>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-20">
+            <div className="space-y-5 leading-relaxed text-muted-foreground">
               <p>
                 Your students are learning about crypto right now. Their
                 teachers are reels, influencers and group chats. What they pick
@@ -99,11 +98,8 @@ function CampusProgramme() {
                 A college cannot stop that conversation. What it can do is make
                 sure its students walk into it knowing what they are doing.
               </p>
-            </article>
-            <article className="space-y-5 leading-relaxed text-muted-foreground">
-              <h2 className={heading + " text-foreground"}>
-                Lead now, or <span className="text-accent">catch up later</span>
-              </h2>
+            </div>
+            <div className="space-y-5 leading-relaxed text-muted-foreground">
               <p>
                 Virtual digital assets are moving into mainstream finance, and
                 the jobs are moving with them. Banks, wealth firms, brokers,
@@ -116,11 +112,11 @@ function CampusProgramme() {
                 subject. Others will introduce a course years after their
                 students needed it.
               </p>
-            </article>
+            </div>
           </div>
         </div>
       </section>
-      <section className="section-tone-1">
+      <section className="section-tone-white">
         <div className={wrap}>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             <h2 className={heading + " self-center py-5"}>
@@ -131,8 +127,7 @@ function CampusProgramme() {
                 <Icon
                   aria-hidden
                   className="mb-6 text-accent"
-                  size={30}
-                  strokeWidth={1.5}
+                  width={30} height={30}
                 />
                 <h3 className="text-xl font-medium">{title}</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">
@@ -143,7 +138,7 @@ function CampusProgramme() {
           </div>
         </div>
       </section>
-      <section className="section-tone-white">
+      <section className="section-tone-1">
         <div className={wrap}>
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
             <div>
@@ -183,7 +178,7 @@ function CampusProgramme() {
           </div>
         </div>
       </section>
-      <section className="section-tone-1 text-center">
+      <section className="section-tone-white text-center">
         <div className={wrap}>
           <h2 className={heading}>
             Bring CrypTution to <span className="text-accent">your campus</span>
@@ -198,19 +193,16 @@ function CampusProgramme() {
               built for your students looks like.
             </p>
           </div>
-          <a className={button} href={enquiry}>
-            Connect with us <ArrowUpRight size={18} />
-          </a>
           <div className="mt-7 flex flex-wrap justify-center gap-5 text-sm">
             <a
               className="flex items-center gap-2"
               href="mailto:connect@cryptution.com"
             >
-              <Mail className="text-accent" size={17} />
+              <Mail className="text-accent" width={17} height={17} />
               connect@cryptution.com
             </a>
             <a className="flex items-center gap-2" href="tel:+918828296716">
-              <Phone className="text-accent" size={17} />
+              <Phone className="text-accent" width={17} height={17} />
               +91 88282 96716
             </a>
           </div>

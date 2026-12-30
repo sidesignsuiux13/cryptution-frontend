@@ -106,7 +106,7 @@ export function CryptoCubeVisual({ className }: Readonly<CryptoCubeVisualProps>)
     >
       <div
         aria-hidden
-        className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgba(74,159,255,0.25),rgba(139,92,246,0.08),transparent_68%)] blur-3xl"
+        className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgba(188,209,233,0.25),rgba(139,92,246,0.08),transparent_68%)] blur-3xl"
       />
 
       <motion.div

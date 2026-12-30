@@ -15,8 +15,10 @@ import { Route as AiLearningRouteImport } from './routes/ai-learning'
 import { Route as CampusProgrammeRouteImport } from './routes/campus-programme'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CryptopediaRouteImport } from './routes/cryptopedia'
 import { Route as ForProfessionalsRouteImport } from './routes/for-professionals'
 import { Route as LearningTracksRouteImport } from './routes/learning-tracks'
+import { Route as LmsRouteImport } from './routes/lms'
 import { Route as MarketIntelligenceRouteImport } from './routes/market-intelligence'
 import { Route as LegalDisclaimerRouteImport } from './routes/legal.disclaimer'
 import { Route as LegalPrivacyRouteImport } from './routes/legal.privacy'
@@ -53,6 +55,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CryptopediaRoute = CryptopediaRouteImport.update({
+  id: '/cryptopedia',
+  path: '/cryptopedia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ForProfessionalsRoute = ForProfessionalsRouteImport.update({
   id: '/for-professionals',
   path: '/for-professionals',
@@ -61,6 +68,11 @@ const ForProfessionalsRoute = ForProfessionalsRouteImport.update({
 const LearningTracksRoute = LearningTracksRouteImport.update({
   id: '/learning-tracks',
   path: '/learning-tracks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LmsRoute = LmsRouteImport.update({
+  id: '/lms',
+  path: '/lms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarketIntelligenceRoute = MarketIntelligenceRouteImport.update({
@@ -96,8 +108,10 @@ export interface FileRoutesByFullPath {
   '/campus-programme': typeof CampusProgrammeRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
+  '/cryptopedia': typeof CryptopediaRoute
   '/for-professionals': typeof ForProfessionalsRoute
   '/learning-tracks': typeof LearningTracksRoute
+  '/lms': typeof LmsRoute
   '/market-intelligence': typeof MarketIntelligenceRoute
   '/legal/disclaimer': typeof LegalDisclaimerRoute
   '/legal/privacy': typeof LegalPrivacyRoute
@@ -111,8 +125,10 @@ export interface FileRoutesByTo {
   '/campus-programme': typeof CampusProgrammeRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
+  '/cryptopedia': typeof CryptopediaRoute
   '/for-professionals': typeof ForProfessionalsRoute
   '/learning-tracks': typeof LearningTracksRoute
+  '/lms': typeof LmsRoute
   '/market-intelligence': typeof MarketIntelligenceRoute
   '/legal/disclaimer': typeof LegalDisclaimerRoute
   '/legal/privacy': typeof LegalPrivacyRoute
@@ -127,8 +143,10 @@ export interface FileRoutesById {
   '/campus-programme': typeof CampusProgrammeRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
+  '/cryptopedia': typeof CryptopediaRoute
   '/for-professionals': typeof ForProfessionalsRoute
   '/learning-tracks': typeof LearningTracksRoute
+  '/lms': typeof LmsRoute
   '/market-intelligence': typeof MarketIntelligenceRoute
   '/legal/disclaimer': typeof LegalDisclaimerRoute
   '/legal/privacy': typeof LegalPrivacyRoute
@@ -144,8 +162,10 @@ export interface FileRouteTypes {
     | '/campus-programme'
     | '/community'
     | '/contact'
+    | '/cryptopedia'
     | '/for-professionals'
     | '/learning-tracks'
+    | '/lms'
     | '/market-intelligence'
     | '/legal/disclaimer'
     | '/legal/privacy'
@@ -159,8 +179,10 @@ export interface FileRouteTypes {
     | '/campus-programme'
     | '/community'
     | '/contact'
+    | '/cryptopedia'
     | '/for-professionals'
     | '/learning-tracks'
+    | '/lms'
     | '/market-intelligence'
     | '/legal/disclaimer'
     | '/legal/privacy'
@@ -174,8 +196,10 @@ export interface FileRouteTypes {
     | '/campus-programme'
     | '/community'
     | '/contact'
+    | '/cryptopedia'
     | '/for-professionals'
     | '/learning-tracks'
+    | '/lms'
     | '/market-intelligence'
     | '/legal/disclaimer'
     | '/legal/privacy'
@@ -190,8 +214,10 @@ export interface RootRouteChildren {
   CampusProgrammeRoute: typeof CampusProgrammeRoute
   CommunityRoute: typeof CommunityRoute
   ContactRoute: typeof ContactRoute
+  CryptopediaRoute: typeof CryptopediaRoute
   ForProfessionalsRoute: typeof ForProfessionalsRoute
   LearningTracksRoute: typeof LearningTracksRoute
+  LmsRoute: typeof LmsRoute
   MarketIntelligenceRoute: typeof MarketIntelligenceRoute
   LegalDisclaimerRoute: typeof LegalDisclaimerRoute
   LegalPrivacyRoute: typeof LegalPrivacyRoute
@@ -243,6 +269,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cryptopedia': {
+      id: '/cryptopedia'
+      path: '/cryptopedia'
+      fullPath: '/cryptopedia'
+      preLoaderRoute: typeof CryptopediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/for-professionals': {
       id: '/for-professionals'
       path: '/for-professionals'
@@ -255,6 +288,13 @@ declare module '@tanstack/react-router' {
       path: '/learning-tracks'
       fullPath: '/learning-tracks'
       preLoaderRoute: typeof LearningTracksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lms': {
+      id: '/lms'
+      path: '/lms'
+      fullPath: '/lms'
+      preLoaderRoute: typeof LmsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/market-intelligence': {
@@ -302,8 +342,10 @@ const rootRouteChildren: RootRouteChildren = {
   CampusProgrammeRoute: CampusProgrammeRoute,
   CommunityRoute: CommunityRoute,
   ContactRoute: ContactRoute,
+  CryptopediaRoute: CryptopediaRoute,
   ForProfessionalsRoute: ForProfessionalsRoute,
   LearningTracksRoute: LearningTracksRoute,
+  LmsRoute: LmsRoute,
   MarketIntelligenceRoute: MarketIntelligenceRoute,
   LegalDisclaimerRoute: LegalDisclaimerRoute,
   LegalPrivacyRoute: LegalPrivacyRoute,

@@ -45,7 +45,7 @@ export function AmbientParticles({
             top: d.top,
             width: d.size,
             height: d.size,
-            background: "radial-gradient(circle, rgba(120,180,255,0.9) 0%, rgba(74,159,255,0) 70%)",
+            background: "radial-gradient(circle, rgba(188,209,233,0.9) 0%, rgba(188,209,233,0) 70%)",
             filter: "blur(0.5px)",
             willChange: "transform, opacity",
           }}

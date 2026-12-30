@@ -61,28 +61,31 @@ function WhyCardItem({ card }: Readonly<{ card: WhyCard }>) {
   return (
     <article
       className={cn(
-        "group grid h-full min-h-[150px] grid-cols-1 overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-card)]",
-        "transition-[transform,box-shadow,border-color] duration-300 ease-out",
-        "hover:-translate-y-1 hover:scale-[1.01] hover:border-primary/40 hover:shadow-[var(--shadow-card-hover)]",
+        "why-card grid h-full min-h-[150px] grid-cols-1 overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-card)]",
+
         cardGridClass,
       )}
     >
       <div className="relative flex min-h-[150px] items-center justify-center overflow-hidden bg-muted/50 sm:min-h-0">
-        <img
-          src={card.image}
-          alt=""
-          className="absolute top-[4%] h-[80%] w-[88%] object-contain transition-transform duration-500 group-hover:scale-110"
-          loading="lazy"
-          decoding="async"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-80"
-          style={{
-            background: "linear-gradient(to right, transparent 0%, var(--background) 100%)",
-          }}
-        />
-        <span className="absolute bottom-[10px] left-[14px] text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground transition-colors duration-300 group-hover:text-accent">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--card),var(--background))]" />
+        <div className="absolute inset-x-0 top-1 bottom-7 grid place-items-center [container-type:size]">
+          <img
+            src={card.image}
+            alt=""
+            className={cn(
+              "absolute aspect-square max-w-none object-contain object-center",
+              card.image === bridgeImg && "w-[min(96cqw,205cqh)]",
+              card.image === dumbellImg && "w-[min(105cqw,182cqh)]",
+              card.image === penImg && "w-[min(145cqw,119cqh)] rotate-[32deg]",
+              card.image === chessImg && "w-[min(175cqw,118cqh)]",
+              card.image === balanceImg && "w-[min(94cqw,103cqh)]",
+              card.image === leafImg && "w-[min(165cqw,115cqh)]",
+            )}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <span className="absolute bottom-[10px] left-[14px] text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground">
           {card.punch}
         </span>
       </div>
@@ -90,7 +93,7 @@ function WhyCardItem({ card }: Readonly<{ card: WhyCard }>) {
         <p className="text-[16px] font-medium leading-[1.55] text-foreground transition-colors duration-300">
           {card.statement}
         </p>
-        <p className="mt-2 text-[14px] leading-[1.65] text-muted-foreground transition-colors duration-300 group-hover:text-foreground/70">
+        <p className="mt-2 text-[14px] leading-[1.65] text-muted-foreground">
           {card.body}
         </p>
       </div>
@@ -100,19 +103,23 @@ function WhyCardItem({ card }: Readonly<{ card: WhyCard }>) {
 
 export function WhyCrypTution() {
   return (
-    <section id="why-cryptution" className="section-pad relative overflow-hidden bg-transparent">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+    <section
+      id="why-cryptution"
+      className="section-pad relative overflow-hidden bg-transparent"
+    >
+      <div className="page-gutters">
         <Reveal className="max-w-4xl">
           <SectionBadge>Why CrypTution</SectionBadge>
           <SplitHeading
             className="mt-7 font-display font-normal leading-[1.02] tracking-tight text-balance"
             style={{ fontSize: "clamp(2.5rem, 5vw, 4.25rem)" }}
           >
-            Built on <span style={{ color: "#4A9FFF" }}>substance,</span> not hype.
+            Built on <span className="text-accent">substance,</span> not
+            hype.
           </SplitHeading>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-2 md:gap-5">
+        <div className="mt-12 grid auto-rows-fr grid-cols-1 gap-4 lg:grid-cols-2 md:gap-5">
           {cards.map((card, index) => (
             <Reveal key={card.punch} delay={index * 0.05} className="h-full">
               <WhyCardItem card={card} />

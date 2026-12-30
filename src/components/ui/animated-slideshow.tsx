@@ -13,8 +13,6 @@ interface HoverSliderImageProps {
   imageUrl: string;
 }
 
-interface HoverSliderProps {}
-
 interface HoverSliderContextValue {
   activeSlide: number;
   changeSlide: (index: number) => void;
@@ -42,7 +40,7 @@ export function useHoverSliderContext() {
 
 export const HoverSlider = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & HoverSliderProps
+  React.HTMLAttributes<HTMLDivElement>
 >(({ children, className, ...props }, ref) => {
   const [activeSlide, setActiveSlide] = React.useState<number>(0);
   const changeSlide = React.useCallback((index: number) => setActiveSlide(index), []);
@@ -70,7 +68,7 @@ WordStaggerHover.displayName = "WordStaggerHover";
 
 export const TextStaggerHover = React.forwardRef<
   HTMLSpanElement,
-  React.HTMLAttributes<HTMLSpanElement> & TextStaggerHoverProps
+  Omit<React.HTMLAttributes<HTMLSpanElement>, "prefix"> & TextStaggerHoverProps
 >(({ text, index, prefix, className, ...props }, ref) => {
   const { activeSlide, changeSlide } = useHoverSliderContext();
   const { characters } = splitText(text);

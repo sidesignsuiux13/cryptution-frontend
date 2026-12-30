@@ -66,7 +66,7 @@ export const heroSlides: HeroSlide[] = [
     subtitle:
       "Short, certified courses on one subject at a time, from Bitcoin basics to crypto tax in India. Finish one in about 90 minutes.",
     cta: "Browse CryptoPedia",
-    href: "#contact",
+    href: "/cryptopedia",
     image: cryptoPediaImage,
     objectPosition: "72% center",
   },

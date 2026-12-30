@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { seoUrlMeta } from "@/lib/site";
 import { marketDisclaimer, seo } from "@/lib/content";
-import { Newspaper, Gauge, Activity } from "lucide-react";
+import { Newspaper, Gauge, Activity } from "@/components/icons";
 import { PageShell, PageHero } from "@/components/landing/PageShell";
 import { TradingViewWidget } from "@/components/landing/TradingViewWidget";
 import { Reveal } from "@/components/landing/primitives/Reveal";
@@ -45,16 +45,16 @@ function MarketIntelligencePage() {
         subtitle="Understand how markets behave through live charts, sentiment indicators, market context and curated insights. Everything here is built to help you learn, never to recommend a trade."
       />
 
-      <section className="section-tone-white relative overflow-hidden">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <section className="section-tone-1 relative overflow-hidden">
+        <div className="page-gutters">
           <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-5 py-4 text-sm font-normal leading-relaxed text-muted-foreground">
             {marketDisclaimer}
           </p>
         </div>
       </section>
 
-      <section className="section-tone-1 relative overflow-hidden">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <section className="section-tone-white relative overflow-hidden">
+        <div className="page-gutters">
           <Reveal className="max-w-2xl">
             <SectionBadge>Live Market Analysis</SectionBadge>
             <SplitHeading
@@ -62,7 +62,7 @@ function MarketIntelligencePage() {
               style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)" }}
             >
               Practice{" "}
-              <span style={{ color: "#4A9FFF" }}>technical analysis</span> on
+              <span className="text-accent">technical analysis</span> on
               real charts.
             </SplitHeading>
             <p className="mt-6 text-base font-normal leading-relaxed text-muted-foreground">
@@ -79,8 +79,8 @@ function MarketIntelligencePage() {
         </div>
       </section>
 
-      <section className="section-tone-white relative overflow-hidden">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <section className="section-tone-1 relative overflow-hidden">
+        <div className="page-gutters">
           <Reveal className="max-w-2xl">
             <SectionBadge>Market Overview</SectionBadge>
             <SplitHeading
@@ -88,13 +88,13 @@ function MarketIntelligencePage() {
               style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)" }}
             >
               Understand the market before{" "}
-              <span style={{ color: "#4A9FFF" }}>participating in it</span>.
+              <span className="text-accent">participating in it</span>.
             </SplitHeading>
             <SplitHeading
               className="mt-6 font-display font-normal leading-[1.05] tracking-tight"
               style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)" }}
             >
-              BTC, ETH &amp; <span style={{ color: "#4A9FFF" }}>sentiment</span>
+              BTC, ETH &amp; <span className="text-accent">sentiment</span>
               .
             </SplitHeading>
           </Reveal>
@@ -134,8 +134,8 @@ function MarketIntelligencePage() {
         </div>
       </section>
 
-      <section className="section-tone-1 relative overflow-hidden">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <section className="section-tone-white relative overflow-hidden">
+        <div className="page-gutters">
           <Reveal className="max-w-2xl">
             <SectionBadge>Crypto News Feed</SectionBadge>
             <SplitHeading
@@ -143,7 +143,7 @@ function MarketIntelligencePage() {
               style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)" }}
             >
               Read news{" "}
-              <span style={{ color: "#4A9FFF" }}>
+              <span className="text-accent">
                 without emotional trading
               </span>
               .
@@ -161,7 +161,7 @@ function MarketIntelligencePage() {
                       {n.title}
                     </p>
                   </div>
-                  <span className="whitespace-nowrap text-xs font-normal text-muted-foreground">
+                  <span className="whitespace-nowrap text-sm font-medium leading-5 text-accent md:text-lg md:leading-5">
                     {n.time}
                   </span>
                 </div>
@@ -171,8 +171,8 @@ function MarketIntelligencePage() {
         </div>
       </section>
 
-      <section className="section-tone-white relative overflow-hidden">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <section className="section-tone-1 relative overflow-hidden">
+        <div className="page-gutters">
           <Reveal className="max-w-3xl">
             <SectionBadge>Our Approach</SectionBadge>
             <SplitHeading
@@ -180,7 +180,7 @@ function MarketIntelligencePage() {
               style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)" }}
             >
               Information is everywhere.{" "}
-              <span style={{ color: "#4A9FFF" }}>Understanding is rare</span>.
+              <span className="text-accent">Understanding is rare</span>.
             </SplitHeading>
             <p className="mt-6 text-base font-normal leading-relaxed text-muted-foreground">
               CrypTution&apos;s Market Intelligence framework is designed to

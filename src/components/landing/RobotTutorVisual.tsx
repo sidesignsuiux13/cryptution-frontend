@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { Sparkles } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 type RobotTutorVisualProps = {
@@ -16,7 +16,7 @@ export function RobotTutorVisual({ className }: Readonly<RobotTutorVisualProps>)
     >
       <div
         aria-hidden
-        className="absolute inset-[8%] -z-10 rounded-full bg-[radial-gradient(circle,rgba(74,159,255,0.28),rgba(30,99,255,0.08),transparent_70%)] blur-2xl"
+        className="absolute inset-[8%] -z-10 rounded-full bg-[radial-gradient(circle,rgba(188,209,233,0.28),rgba(8,33,63,0.08),transparent_70%)] blur-2xl"
       />
 
       <motion.div
@@ -32,12 +32,12 @@ export function RobotTutorVisual({ className }: Readonly<RobotTutorVisualProps>)
           className="absolute right-[2%] top-[14%] z-20 w-[58%]"
           style={{ transform: "translateZ(80px) rotateY(-16deg)" }}
         >
-          <div className="relative overflow-hidden rounded-2xl border border-accent/35 bg-accent/[0.08] p-3 shadow-[0_0_40px_rgba(74,159,255,0.25),inset_0_1px_0_rgba(255,255,255,0.15)] backdrop-blur-xl">
+          <div className="relative overflow-hidden rounded-2xl border border-accent/35 bg-accent/[0.08] p-3 shadow-[0_0_40px_rgba(188,209,233,0.25),inset_0_1px_0_rgba(255,255,255,0.15)] backdrop-blur-xl">
             <motion.div
               aria-hidden
               animate={{ opacity: [0.15, 0.45, 0.15] }}
               transition={{ duration: 2.2, repeat: Infinity }}
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(74,159,255,0.12),transparent_55%)]"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(188,209,233,0.12),transparent_55%)]"
             />
             <motion.div
               aria-hidden
@@ -57,12 +57,12 @@ export function RobotTutorVisual({ className }: Readonly<RobotTutorVisualProps>)
             <svg viewBox="0 0 124 48" className="relative mt-2 h-20 w-full" aria-hidden>
               <defs>
                 <linearGradient id="holoFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="rgba(74,159,255,0.4)" />
-                  <stop offset="100%" stopColor="rgba(74,159,255,0)" />
+                  <stop offset="0%" stopColor="rgba(188,209,233,0.4)" />
+                  <stop offset="100%" stopColor="rgba(188,209,233,0)" />
                 </linearGradient>
               </defs>
               {[12, 24, 36, 48].map((y) => (
-                <line key={y} x1="0" y1={y} x2="124" y2={y} stroke="rgba(74,159,255,0.12)" strokeWidth="0.5" />
+                <line key={y} x1="0" y1={y} x2="124" y2={y} stroke="rgba(188,209,233,0.12)" strokeWidth="0.5" />
               ))}
               <motion.path
                 d={`M ${hologramPoints} L 118,48 L 6,48 Z`}
@@ -124,17 +124,17 @@ export function RobotTutorVisual({ className }: Readonly<RobotTutorVisualProps>)
             className="relative mx-auto w-[78%]"
           >
             <div className="relative rounded-[28px] border border-white/12 bg-gradient-to-b from-white/[0.14] to-white/[0.04] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-xl">
-              <div className="absolute -top-2 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_12px_rgba(74,159,255,0.8)]" />
+              <div className="absolute -top-2 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_12px_rgba(188,209,233,0.8)]" />
               <div className="flex items-center justify-center gap-4">
                 <motion.div
                   animate={{ scaleY: [1, 0.12, 1] }}
                   transition={{ duration: 0.18, repeat: Infinity, repeatDelay: 3.2 }}
-                  className="h-3 w-3 rounded-full bg-accent shadow-[0_0_14px_rgba(74,159,255,0.7)]"
+                  className="h-3 w-3 rounded-full bg-accent shadow-[0_0_14px_rgba(188,209,233,0.7)]"
                 />
                 <motion.div
                   animate={{ scaleY: [1, 0.12, 1] }}
                   transition={{ duration: 0.18, repeat: Infinity, repeatDelay: 3.2 }}
-                  className="h-3 w-3 rounded-full bg-accent shadow-[0_0_14px_rgba(74,159,255,0.7)]"
+                  className="h-3 w-3 rounded-full bg-accent shadow-[0_0_14px_rgba(188,209,233,0.7)]"
                 />
               </div>
               <div className="mx-auto mt-3 h-1 w-8 rounded-full bg-white/20" />

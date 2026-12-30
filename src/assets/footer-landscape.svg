@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" fill="none" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1">
+   <stop stop-color="#7996b7" stop-opacity=".35"/><stop offset="1" stop-color="#143867" stop-opacity=".025"/>
+  </linearGradient>
+  <linearGradient id="line">
+   <stop stop-color="#6d89aa"/><stop offset=".34" stop-color="#bcd1e9"/><stop offset=".71" stop-color="#7797bb"/><stop offset="1" stop-color="#6d89aa"/>
+  </linearGradient>
+  <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r=".9" fill="#bcd1e9" opacity=".23"/></pattern>
+  <g id="node"><circle r="14" fill="#7797bb" opacity=".13"/><circle r="7" fill="#91accc" opacity=".38"/><circle r="3" fill="#e1ebf6"/></g>
+  <path id="ridge" d="M0 86 64 98 130 66 188 83 260 40 316 57 387 30 480 91 558 70 633 105 711 76 766 84 862 31 925 69 996 53 1092 106 1160 65 1224 78 1328 38 1385 69 1440 86"/>
+ </defs>
+ <path fill="url(#dots)" d="M0 0H1440V160H0Z"/>
+ <path fill="url(#sky)" d="M0 86 64 98 130 66 188 83 260 40 316 57 387 30 480 91 558 70 633 105 711 76 766 84 862 31 925 69 996 53 1092 106 1160 65 1224 78 1328 38 1385 69 1440 86V160H0Z"/>
+ <g stroke="#bcd1e9" stroke-opacity=".27" stroke-width=".85" stroke-linejoin="round">
+  <path d="M0 122 64 98 112 135 188 83 211 118 260 40 286 97 387 30 408 111 480 91 523 134 558 70 600 154 633 105 710 125 766 84 818 125 862 31 881 97 925 69 1005 127 1092 106 1075 148 1160 65 1198 128 1224 78 1292 102 1328 38 1362 118 1440 122"/>
+  <path d="M0 122 112 135 130 66 211 118 286 97 316 57 408 111 523 134 633 105 711 76 818 125 881 97 996 53 1005 127 1075 148 1198 128 1292 102 1362 118 1385 69 1440 122"/>
+ </g>
+ <use href="#ridge" stroke="#7797bb" stroke-opacity=".12" stroke-width="8"/>
+ <use href="#ridge" stroke="url(#line)" stroke-linejoin="round" stroke-width="1.6"/>
+ <use href="#node" x="130" y="66"/><use href="#node" x="387" y="30"/><use href="#node" x="633" y="105"/><use href="#node" x="862" y="31"/><use href="#node" x="1092" y="106"/><use href="#node" x="1328" y="38"/>
+</svg>

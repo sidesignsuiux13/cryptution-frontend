@@ -4,6 +4,13 @@ import {
   HERO_SLIDE_DURATION_MS,
   heroSlides,
 } from "./heroSlides";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+} from "@/components/icons";
 import "./HeroCarousel.css";
 
 const PILL_END_SIZE = 8;
@@ -16,79 +23,6 @@ function prefersReducedMotion() {
 
 function clampPillWidth(viewportWidth: number) {
   return Math.min(40, Math.max(30, viewportWidth * 0.05));
-}
-
-function ChevronLeftIcon() {
-  return (
-    <svg
-      className="hero-carousel__arrow-icon"
-      viewBox="0 0 24 24"
-      width="24"
-      height="24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <polyline points="15 18 9 12 15 6" />
-    </svg>
-  );
-}
-
-function ChevronRightIcon() {
-  return (
-    <svg
-      className="hero-carousel__arrow-icon"
-      viewBox="0 0 24 24"
-      width="24"
-      height="24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <polyline points="9 6 15 12 9 18" />
-    </svg>
-  );
-}
-
-function PauseIcon() {
-  return (
-    <svg
-      className="hero-carousel__playback-icon"
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="currentColor"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <rect x="6" y="5" width="4" height="14" rx="1" />
-      <rect x="14" y="5" width="4" height="14" rx="1" />
-    </svg>
-  );
-}
-
-function PlayIcon() {
-  return (
-    <svg
-      className="hero-carousel__playback-icon"
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="currentColor"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86Z" />
-    </svg>
-  );
 }
 
 export function HeroCarousel() {
@@ -156,7 +90,8 @@ export function HeroCarousel() {
       }
 
       setCopyFading(true);
-      if (fadeTimerRef.current != null) window.clearTimeout(fadeTimerRef.current);
+      if (fadeTimerRef.current != null)
+        window.clearTimeout(fadeTimerRef.current);
       fadeTimerRef.current = window.setTimeout(() => {
         setDisplayIndex(normalized);
         setCopyFading(false);
@@ -168,7 +103,8 @@ export function HeroCarousel() {
 
   useEffect(() => {
     return () => {
-      if (fadeTimerRef.current != null) window.clearTimeout(fadeTimerRef.current);
+      if (fadeTimerRef.current != null)
+        window.clearTimeout(fadeTimerRef.current);
     };
   }, []);
 
@@ -253,7 +189,8 @@ export function HeroCarousel() {
   }, [goNext, goPrev]);
 
   const pillWidth = pillMax - progress * (pillMax - PILL_END_SIZE);
-  const pillHeight = PILL_START_HEIGHT - progress * (PILL_START_HEIGHT - PILL_END_SIZE);
+  const pillHeight =
+    PILL_START_HEIGHT - progress * (PILL_START_HEIGHT - PILL_END_SIZE);
 
   return (
     <section
@@ -286,24 +223,24 @@ export function HeroCarousel() {
         aria-live="off"
         aria-atomic="true"
       >
-        <p className="hero-carousel__label">{active.label}</p>
+        <p className="sr-only">{active.label}</p>
         <h1 className="hero-carousel__title">
-          {active.titleLines ? (
-            active.titleLines.map((line) => (
-              <span key={line} className="hero-carousel__title-line">
-                {line}
-              </span>
-            ))
-          ) : (
-            active.title
-          )}
+          {active.titleLines
+            ? active.titleLines.map((line) => (
+                <span key={line} className="hero-carousel__title-line">
+                  {line}
+                </span>
+              ))
+            : active.title}
         </h1>
         <p className="hero-carousel__subtitle">{active.subtitle}</p>
         <a className="hero-carousel__cta" href={active.href}>
           {active.cta}
-          <span className="hero-carousel__cta-icon" aria-hidden="true">
-            ↗
-          </span>
+          <ArrowUpRight
+            className="hero-carousel__cta-icon"
+            width={18}
+            height={18}
+          />
         </a>
       </div>
 
@@ -315,7 +252,11 @@ export function HeroCarousel() {
             aria-label={playing ? "Pause carousel" : "Play carousel"}
             onClick={() => setPlaying((prev) => !prev)}
           >
-            {playing ? <PauseIcon /> : <PlayIcon />}
+            {playing ? (
+              <Pause className="hero-carousel__playback-icon" />
+            ) : (
+              <Play className="hero-carousel__playback-icon" />
+            )}
           </button>
 
           <div
@@ -351,10 +292,10 @@ export function HeroCarousel() {
 
         <div className="hero-carousel__arrows">
           <button type="button" aria-label="Previous slide" onClick={goPrev}>
-            <ChevronLeftIcon />
+            <ChevronLeft className="hero-carousel__arrow-icon" />
           </button>
           <button type="button" aria-label="Next slide" onClick={goNext}>
-            <ChevronRightIcon />
+            <ChevronRight className="hero-carousel__arrow-icon" />
           </button>
         </div>
       </div>

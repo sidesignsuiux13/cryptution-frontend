@@ -6,7 +6,7 @@ export function SectionBadge({
   number?: string;
 }) {
   return (
-    <span className="section-label">
+    <span className="sr-only">
       {number && <span className="text-accent/70">{number}. </span>}
       <span>{children}</span>
     </span>

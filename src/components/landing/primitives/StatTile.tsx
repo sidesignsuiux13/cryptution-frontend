@@ -46,7 +46,7 @@ export function StatTile({
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(220px circle at var(--mx) var(--my), rgba(74,159,255,0.18), transparent 60%)",
+            "radial-gradient(220px circle at var(--mx) var(--my), rgba(188,209,233,0.18), transparent 60%)",
         }}
       />
       <div className="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-primary to-accent shadow-[0_0_16px_var(--primary)]" />

@@ -1,15 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { seoUrlMeta } from "@/lib/site";
 import { seo } from "@/lib/content";
-import { Brain, Sparkles, Compass, Rocket } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { PageShell, PageHero } from "@/components/landing/PageShell";
+import { Brain, Sparkles, Compass, Rocket } from "@/components/icons";
+import type { SiteIcon } from "@/components/icons";
 import { AILearning } from "@/components/landing/AILearning";
+import { PageShell } from "@/components/landing/PageShell";
 import { Reveal } from "@/components/landing/primitives/Reveal";
-import { SectionBadge } from "@/components/landing/primitives/SectionBadge";
 
 type Pillar = {
-  icon: LucideIcon;
+  icon: SiteIcon;
   title: string;
   desc: string;
   bullets: string[];
@@ -68,39 +67,39 @@ const importantNotice =
 
 function AILearningPage() {
   return (
-    <PageShell>
-      <PageHero
-        eyebrow="AI Learning"
-        title="A personal coach for your learning,"
-        highlight="not a chatbot."
-        subtitle="AI Learning shapes your learning around you, follows your progress across every CrypTution course and session, and grows with you. It never gives financial advice or trading signals."
-      />
-
+    <PageShell showSignup={false}>
       <AILearning />
 
-      <section className="section-tone-1 relative overflow-hidden">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <section className="section-tone-white relative overflow-hidden">
+        <div className="page-gutters">
           <Reveal className="max-w-2xl">
-            <SectionBadge>How It Works</SectionBadge>
+            <h2 className="text-3xl font-medium tracking-tight md:text-4xl">
+              How It Works
+            </h2>
+            <p className="mt-5 leading-relaxed text-muted-foreground">
+              AI Learning shapes your learning around you, follows your progress
+              across every CrypTution course and session, and grows with you.
+              It never gives financial advice or trading signals.
+            </p>
           </Reveal>
-          <div className="mt-14 grid gap-5 md:grid-cols-2">
+          <div className="mt-8 grid auto-rows-fr gap-5 md:grid-cols-2">
             {pillars.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.08}>
                 <div className="glass-card h-full p-7 hover:border-primary/40">
-                  <div className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-accent ring-1 ring-inset ring-accent/20">
-                    <p.icon className="h-5 w-5" />
+                  <div className="stage-icon mb-5">
+                    <p.icon className="size-7" />
                   </div>
                   <h3 className="font-sans text-xl font-normal">{p.title}</h3>
-                  <p className="mt-3 text-sm font-normal leading-relaxed text-muted-foreground">
+                  <p className="mt-3 text-base font-normal leading-relaxed text-muted-foreground">
                     {p.desc}
                   </p>
-                  <ul className="mt-5 space-y-2">
+                  <ul className="mt-5 list-disc space-y-2 border-t border-border pl-5 pt-5 marker:text-accent">
                     {p.bullets.map((bullet) => (
                       <li
                         key={bullet}
                         className="text-sm font-normal text-muted-foreground"
                       >
-                        · {bullet}
+                        {bullet}
                       </li>
                     ))}
                   </ul>
@@ -116,7 +115,7 @@ function AILearningPage() {
               {importantNotice}
             </p>
           </Reveal>
-          <Reveal className="mt-12 flex flex-wrap gap-4">
+          <Reveal className="mt-10 flex flex-wrap justify-center gap-4">
             <a
               className="btn-primary"
               href="https://seekho.cryptution.com/register"

@@ -1,6 +1,5 @@
-import { useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { toast } from "sonner";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight, X } from "@/components/icons";
 import { z } from "zod";
 import { pricing } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -15,7 +14,7 @@ const feeRows = [
 ] as const;
 
 function feeValueClass(tone: (typeof feeRows)[number]["tone"]) {
-  if (tone === "accent") return "font-display text-2xl font-normal sm:text-3xl text-[#4A9FFF]";
+  if (tone === "accent") return "font-display text-2xl font-normal sm:text-3xl text-accent";
   if (tone === "emphasis") return "font-display text-2xl font-normal text-foreground sm:text-3xl";
   return "font-display text-2xl font-normal sm:text-3xl";
 }
@@ -30,36 +29,50 @@ function FeedbackModal({ open, onClose }: Readonly<{ open: boolean; onClose: () 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [feedback, setFeedback] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
+  const submit = useRef<HTMLButtonElement>(null);
 
-  if (!open) return null;
+  useEffect(() => {
+    if (error) submit.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, [error]);
+
+  useEffect(() => {
+    const node = dialog.current;
+    if (!open || !node) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    node.showModal();
+    return () => {
+      node.close();
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const parsed = feedbackSchema.safeParse({ name, email, feedback });
     if (!parsed.success) {
-      toast.error(parsed.error.issues[0]?.message ?? "Please check your inputs");
+      setError(parsed.error.issues[0]?.message ?? "Please check your inputs");
       return;
     }
-    setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
-      toast.success("Thank you for your feedback.");
-      setName("");
-      setEmail("");
-      setFeedback("");
-      onClose();
-    }, 600);
+    setError("");
+    const data = parsed.data;
+    const body = `Name: ${data.name}\nEmail: ${data.email}\n\n${data.feedback}`;
+    window.location.href = "mailto:hello@cryptution.com?subject=CrypTution%20feedback&body=" + encodeURIComponent(body);
   };
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center px-4">
-      <button type="button" aria-label="Close feedback form" className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative z-10 w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-[0_20px_60px_rgba(0,0,0,0.45)] sm:p-8">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-xs font-normal uppercase tracking-[0.16em] text-accent">Share Feedback</p>
-          </div>
+    <dialog
+      ref={dialog}
+      aria-labelledby="feedback-title"
+      onCancel={onClose}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+      className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-border bg-card text-foreground shadow-2xl backdrop:bg-black/60"
+    >
+      <div className="p-6 sm:p-8">
+        <div className="flex items-center justify-between gap-4">
+          <h3 id="feedback-title" className="text-xl font-medium">Share Feedback</h3>
           <button
             type="button"
             onClick={onClose}
@@ -69,46 +82,60 @@ function FeedbackModal({ open, onClose }: Readonly<{ open: boolean; onClose: () 
             <X className="h-4 w-4" />
           </button>
         </div>
-        <form onSubmit={onSubmit} className="mt-6 space-y-4">
+        <form onSubmit={onSubmit} onInput={() => setError("")} className="mt-6 space-y-4">
           <div>
-            <label className="mb-2 block text-xs uppercase tracking-[0.14em] text-muted-foreground">Name</label>
+            <label htmlFor="feedback-name" className="mb-2 block text-sm text-muted-foreground">Name</label>
             <input
+              id="feedback-name"
+              required
+              maxLength={100}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="themed-input w-full rounded-lg px-4 py-3 text-sm outline-none focus:border-accent/60"
+              className="themed-input w-full rounded-lg px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-accent"
               placeholder="Your name"
             />
           </div>
           <div>
-            <label className="mb-2 block text-xs uppercase tracking-[0.14em] text-muted-foreground">Email</label>
+            <label htmlFor="feedback-email" className="mb-2 block text-sm text-muted-foreground">Email</label>
             <input
               type="email"
+              id="feedback-email"
+              required
+              maxLength={255}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="themed-input w-full rounded-lg px-4 py-3 text-sm outline-none focus:border-accent/60"
+              className="themed-input w-full rounded-lg px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-accent"
               placeholder="you@domain.com"
             />
           </div>
           <div>
-            <label className="mb-2 block text-xs uppercase tracking-[0.14em] text-muted-foreground">Feedback</label>
+            <label htmlFor="feedback-feedback" className="mb-2 block text-sm text-muted-foreground">Feedback</label>
             <textarea
               rows={4}
+              id="feedback-feedback"
+              required
+              maxLength={1500}
               value={feedback}
               onChange={(e) => setFeedback(e.target.value)}
-              className="themed-input w-full resize-none rounded-lg px-4 py-3 text-sm outline-none focus:border-accent/60"
+              className="themed-input w-full resize-none rounded-lg px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-accent"
               placeholder="Share your thoughts…"
             />
           </div>
+          {error && <p role="alert" className="text-sm text-red-800">{error}</p>}
+          <p className="text-sm text-muted-foreground">
+            Review and send your feedback in your email app. If it doesn’t open,
+            email hello@cryptution.com directly.
+          </p>
           <button
+            ref={submit}
             type="submit"
-            disabled={submitting}
-            className="btn-primary hover:btn-primary-hover inline-flex items-center gap-2 text-sm disabled:opacity-60"
+            className="btn-primary inline-flex items-center gap-2 text-sm"
           >
-            {submitting ? "Submitting…" : "Submit Feedback"} <ArrowRight className="h-4 w-4" />
+            Open email draft <ArrowRight className="h-4 w-4" />
           </button>
         </form>
       </div>
-    </div>
+    </dialog>
   );
 }
 
@@ -122,17 +149,17 @@ export function Pricing() {
 
   return (
     <section id="pricing" className="section-tone-white relative overflow-hidden">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <Reveal className="mx-auto max-w-3xl text-center">
+      <div className="page-gutters">
+        <Reveal className="text-center">
           <SectionBadge>{pricing.badge}</SectionBadge>
           <SplitHeading
-            className="mt-7 font-display font-normal leading-[1.02] tracking-tight"
-            style={{ fontSize: "clamp(2rem, 5vw, 4.25rem)" }}
+            className="mt-7 text-balance font-display font-normal leading-[1.02] tracking-tight"
+            style={{ fontSize: "clamp(2rem, 4.2vw, 4.25rem)" }}
           >
             Structured pricing, with real{" "}
-            <span style={{ color: "#4A9FFF" }}>implementation credit</span>.
+            <span className="text-accent">implementation credit</span>.
           </SplitHeading>
-          <p className="mt-6 text-base font-normal leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-6 max-w-5xl text-balance text-base font-normal leading-relaxed text-muted-foreground">
             {pricing.intro}
           </p>
         </Reveal>
@@ -153,6 +180,7 @@ export function Pricing() {
                   key={c.id}
                   type="button"
                   aria-label={`Show ${c.title}`}
+                  aria-current={i === active ? "true" : undefined}
                   onClick={() => setActive(i)}
                   className={cn(
                     "h-2.5 w-2.5 rounded-full transition-colors",
@@ -171,13 +199,13 @@ export function Pricing() {
             </button>
           </div>
 
-          <div className="glass-card relative overflow-hidden p-8 md:p-10 hover:border-primary/40 hover:shadow-[0_8px_40px_rgba(30,99,255,0.18)]">
+          <div className="glass-card relative overflow-hidden p-8 md:p-10 hover:border-primary/40 hover:shadow-[0_8px_40px_rgba(8,33,63,0.18)]">
             <p className="text-xs font-normal uppercase tracking-[0.16em] text-accent">Pathway</p>
             <h3 className="mt-2 font-display text-2xl font-normal text-foreground sm:text-3xl">{card.title}</h3>
 
             {card.comingSoon ? (
               <div className="mt-10 rounded-xl border border-amber-500/30 bg-amber-500/10 px-5 py-8 text-center">
-                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-amber-300">Coming Soon</p>
+                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-amber-900">Coming Soon</p>
                 <p className="mt-3 text-sm font-normal text-muted-foreground">
                   Pricing and enrolment details for this pathway will be published shortly.
                 </p>
@@ -219,7 +247,7 @@ export function Pricing() {
             Share Feedback <ArrowRight className="h-4 w-4" />
           </button>
           <a
-            href="https://seekho.cryptution.com// "
+            href="https://seekho.cryptution.com/login"
             className="btn-primary hover:btn-primary-hover inline-flex items-center gap-2 text-sm"
           >
             Login <ArrowRight className="h-4 w-4" />

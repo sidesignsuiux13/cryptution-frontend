@@ -12,7 +12,7 @@ export function TradingViewWidget() {
             key={a}
             aria-pressed={asset === a}
             onClick={() => setAsset(a)}
-            className="rounded-full border border-border px-4 py-2 text-sm aria-pressed:bg-blue-600 aria-pressed:text-white"
+            className="rounded-full border border-border px-4 py-2 text-sm aria-pressed:bg-primary aria-pressed:text-white"
           >
             {a}/USDT
           </button>
@@ -27,6 +27,8 @@ function Chart({ asset }: { asset: string }) {
   const { theme } = useTheme();
   const isMobile = useIsMobile();
   const [shouldLoad, setShouldLoad] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const chartUrl = `https://www.tradingview.com/symbols/${asset}USDT/?exchange=BINANCE`;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -93,9 +95,12 @@ function Chart({ asset }: { asset: string }) {
       autosize: true,
     });
 
+    setFailed(false);
+    script.onerror = () => setFailed(true);
     widgetDiv.appendChild(script);
 
     return () => {
+      script.onerror = null;
       widgetDiv.innerHTML = "";
     };
   }, [theme, shouldLoad, asset]);
@@ -110,18 +115,21 @@ function Chart({ asset }: { asset: string }) {
         className="tradingview-widget-container__widget"
         style={{ height: "calc(100% - 32px)", width: "100%" }}
       />
-      {!shouldLoad ? (
+      {failed ? (
+        <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-card p-5 text-center text-sm">
+          <p>The {asset}/USDT chart couldn’t load.</p>
+          <a href={chartUrl} target="_blank" rel="noopener noreferrer" className="text-accent underline">
+            View on TradingView
+          </a>
+        </div>
+      ) : !shouldLoad ? (
         <div className="absolute inset-0 flex items-center justify-center bg-card/40 text-sm text-muted-foreground">
           Loading chart…
         </div>
       ) : null}
-      <div className="tradingview-widget-copyright text-center text-xs text-muted-foreground py-1">
+      <div hidden={failed} className="tradingview-widget-copyright text-center text-xs text-muted-foreground py-1">
         <a
-          href={
-            "https://www.tradingview.com/symbols/" +
-            asset +
-            "USDT/?exchange=BINANCE"
-          }
+          href={chartUrl}
           rel="noopener nofollow"
           target="_blank"
           className="text-accent hover:underline"

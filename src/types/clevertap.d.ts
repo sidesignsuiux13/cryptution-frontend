@@ -14,12 +14,9 @@ interface CleverTapProfile {
 }
 
 interface CleverTapSDK {
-  event: unknown[][];
+  event: unknown[];
   profile: unknown[][];
-  account: {
-    push: (...args: unknown[]) => number;
-    length: number;
-  };
+  account: (CleverTapAccountConfig | string)[];
   onUserLogin: CleverTapProfile[];
   notifications: unknown[][];
   privacy: CleverTapPrivacyOptions[];

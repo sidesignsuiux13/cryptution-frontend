@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { seoUrlMeta } from "@/lib/site";
 import { seo } from "@/lib/content";
-import { Target, Compass, Heart, Map, Shield, Users } from "lucide-react";
+import { Target, Compass, Heart, Map, Shield, Users } from "@/components/icons";
 import { PageShell, PageHero } from "@/components/landing/PageShell";
 import { Reveal } from "@/components/landing/primitives/Reveal";
 import { SectionBadge } from "@/components/landing/primitives/SectionBadge";
@@ -43,7 +43,7 @@ const values = [
 
 function AboutPage() {
   return (
-    <PageShell>
+    <PageShell showSignup={false}>
       <PageHero
         eyebrow="About CrypTution"
         title="Where crypto curiosity"
@@ -55,8 +55,8 @@ function AboutPage() {
           </p>
         }
       />
-      <section className="section-tone-white">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <section className="section-tone-1">
+        <div className="page-gutters">
           <p className="mt-5 max-w-4xl leading-relaxed text-muted-foreground">
             CrypTution helps individuals and institutions understand virtual
             digital asset markets, build practical skills and take part
@@ -97,8 +97,8 @@ function AboutPage() {
           </p>
         </div>
       </section>
-      <section className="section-tone-1">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <section className="section-tone-white">
+        <div className="page-gutters">
           <SectionBadge>Company Overview</SectionBadge>
           <h2 className="mt-5 max-w-4xl text-3xl tracking-tight md:text-5xl">
             Built to bring structure to crypto learning in India.
@@ -133,8 +133,8 @@ function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="section-tone-white">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <section className="section-tone-1">
+        <div className="page-gutters">
           <SectionBadge>Why the Name CrypTution?</SectionBadge>
           <h2 className="mt-5 max-w-4xl text-3xl tracking-tight md:text-5xl">
             CrypTution stands for Crypto Institution.
@@ -158,8 +158,8 @@ function AboutPage() {
           </p>
         </div>
       </section>
-      <section className="section-tone-1">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <section className="section-tone-white">
+        <div className="page-gutters">
           <h2 className="text-4xl">Who We Serve</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <div className="glass-card p-7">
@@ -201,8 +201,8 @@ function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="section-tone-white">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <section className="section-tone-1">
+        <div className="page-gutters">
           <SectionBadge>How You Can Learn With Us</SectionBadge>
           <h2 className="mt-5 max-w-4xl text-3xl tracking-tight md:text-5xl">
             One standard, many ways in.
@@ -280,8 +280,8 @@ function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="section-tone-1">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <section className="section-tone-white">
+        <div className="page-gutters">
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <div>
               <SectionBadge>Our Mission</SectionBadge>
@@ -309,8 +309,8 @@ function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="section-tone-white">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <section className="section-tone-1">
+        <div className="page-gutters">
           <SectionBadge>Core Values</SectionBadge>
           <h2 className="mt-5 max-w-4xl text-3xl tracking-tight md:text-5xl">
             What we hold ourselves to.
@@ -333,8 +333,8 @@ function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="section-tone-1">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <section className="section-tone-white">
+        <div className="page-gutters">
           <SectionBadge>From the BitDelta India Ecosystem</SectionBadge>
           <h2 className="mt-5 max-w-4xl text-3xl tracking-tight md:text-5xl">
             Where learning meets real markets.

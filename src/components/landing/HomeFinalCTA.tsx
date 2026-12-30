@@ -1,18 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/icons";
 import { Reveal } from "./primitives/Reveal";
 import { SplitHeading } from "./primitives/SplitHeading";
 
 export function HomeFinalCTA() {
   return (
     <section className="section-tone-1 relative overflow-hidden">
-      <div className="mx-auto max-w-3xl px-6 text-center md:px-10">
+      <div className="page-gutters text-center">
         <Reveal>
           <SplitHeading
             className="font-display font-normal leading-[1.02] tracking-tight"
             style={{ fontSize: "clamp(2.25rem, 5vw, 3.5rem)" }}
           >
-            Begin your <span style={{ color: "#4A9FFF" }}>structured journey</span>.
+            Begin your <span className="text-accent">structured journey</span>.
           </SplitHeading>
           <p className="mt-6 text-base font-normal leading-relaxed text-muted-foreground">
             Enrolment is not just course payment, it is seed capital for your trading journey. Take

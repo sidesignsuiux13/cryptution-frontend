@@ -7,9 +7,8 @@ import {
   Users,
   Mail,
   Phone,
-} from "lucide-react";
+} from "@/components/icons";
 import { PageShell } from "@/components/landing/PageShell";
-import { SectionBadge } from "@/components/landing/primitives/SectionBadge";
 import { seoUrlMeta } from "@/lib/site";
 import illustration from "@/assets/invst image.png";
 
@@ -68,7 +67,7 @@ const steps = [
     "Your team is assessed, and you receive a report on attendance, scores and certifications.",
   ],
 ];
-const wrap = "mx-auto max-w-[1400px] px-6 md:px-10";
+const wrap = "page-gutters";
 const heading = "font-display text-balance text-4xl tracking-tight md:text-5xl";
 const copy = "leading-relaxed text-muted-foreground";
 function TalkToUs() {
@@ -77,7 +76,7 @@ function TalkToUs() {
       href="/contact?topic=Professional%20programmes"
       className="btn-primary mt-8 inline-flex items-center gap-3"
     >
-      Talk to us <ArrowUpRight size={18} />
+      Talk to us <ArrowUpRight width={18} height={18} />
     </a>
   );
 }
@@ -89,12 +88,10 @@ function ProfessionalsPage() {
         <div className={wrap}>
           <div className="grid items-center pt-14 md:grid-cols-[3fr_2fr] md:py-20 lg:py-24">
             <div className="relative z-10">
-              <p className="text-xs font-semibold uppercase tracking-[.18em] text-blue-200">
-                For Professionals
-              </p>
+              <p className="sr-only">For Professionals</p>
               <h1 className="mt-6 text-balance font-display text-[clamp(2.4rem,5vw,4.8rem)] leading-[1.05] tracking-tight">
-                Your clients are asking about crypto.{" "}
-                <span className="text-[#66b6ff]">Do you have the answers?</span>
+                The conversation has{" "}
+                <span className="text-[var(--brand-on-navy)]">already started</span>
               </h1>
               <p className="mt-7 max-w-xl leading-relaxed text-blue-50 md:text-lg">
                 CrypTution helps wealth managers, advisors and family offices
@@ -114,26 +111,20 @@ function ProfessionalsPage() {
           </div>
         </div>
       </section>
-      <section className="section-tone-white">
+      <section className="section-tone-1">
         <div className={wrap}>
-          <div className="grid gap-7 lg:grid-cols-2 lg:gap-16">
-            <h2 className={heading}>
-              The conversation has{" "}
-              <span className="text-accent">already started</span>
-            </h2>
-            <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
-              <p>
-                Your clients are reading about Bitcoin ETFs, hearing about
-                crypto from their children and friends, and some already hold
-                digital assets somewhere else. When they raise it, too many
-                advisors change the subject or repeat something they read
-                online.
-              </p>
-              <p>
-                Either way, the client notices. They take the question to
-                someone else, and the trust you have built takes a knock.
-              </p>
-            </div>
+          <div className="grid gap-5 leading-relaxed text-muted-foreground lg:grid-cols-2 lg:gap-16">
+            <p>
+              Your clients are reading about Bitcoin ETFs, hearing about
+              crypto from their children and friends, and some already hold
+              digital assets somewhere else. When they raise it, too many
+              advisors change the subject or repeat something they read
+              online.
+            </p>
+            <p>
+              Either way, the client notices. They take the question to
+              someone else, and the trust you have built takes a knock.
+            </p>
           </div>
           <h2 className="mt-16 text-3xl tracking-tight">
             Why it matters for your firm
@@ -144,8 +135,7 @@ function ProfessionalsPage() {
                 <Icon
                   aria-hidden
                   className="mb-6 text-accent"
-                  size={30}
-                  strokeWidth={1.5}
+                  width={30} height={30}
                 />
                 <h3 className="text-xl font-medium">{title}</h3>
                 <p className={"mt-3 " + copy}>{text}</p>
@@ -154,7 +144,7 @@ function ProfessionalsPage() {
           </div>
         </div>
       </section>
-      <section className="section-tone-1">
+      <section className="section-tone-white">
         <div className={wrap}>
           <div className="grid gap-9 lg:grid-cols-[1fr_2fr]">
             <h2 className={heading}>
@@ -174,7 +164,7 @@ function ProfessionalsPage() {
           </div>
         </div>
       </section>
-      <section className="section-tone-white">
+      <section className="section-tone-1">
         <div className={wrap}>
           <h2 className={heading}>How we work with you</h2>
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -195,7 +185,9 @@ function ProfessionalsPage() {
             ))}
           </ol>
           <aside className="mt-14 rounded-2xl bg-accent/10 p-7 md:p-10">
-            <SectionBadge>Education, never advice</SectionBadge>
+            <h2 className="text-3xl font-medium tracking-tight md:text-4xl">
+              Education, never advice
+            </h2>
             <p className="mt-5 max-w-5xl text-lg leading-relaxed">
               We teach your team how digital assets work and how to think about
               them. We never recommend tokens, platforms or products. Every
@@ -205,7 +197,7 @@ function ProfessionalsPage() {
           </aside>
         </div>
       </section>
-      <section className="section-tone-1 text-center">
+      <section className="section-tone-white text-center">
         <div className={wrap}>
           <h2 className={heading}>
             Get your team ready for{" "}
@@ -215,17 +207,16 @@ function ProfessionalsPage() {
             Tell us about your firm, and we will show you what a programme for
             your team could look like.
           </p>
-          <TalkToUs />
           <div className="mt-7 flex flex-wrap justify-center gap-5 text-sm">
             <a
               className="flex items-center gap-2"
               href="mailto:connect@cryptution.com"
             >
-              <Mail className="text-accent" size={17} />
+              <Mail className="text-accent" width={17} height={17} />
               connect@cryptution.com
             </a>
             <a className="flex items-center gap-2" href="tel:+918828296716">
-              <Phone className="text-accent" size={17} />
+              <Phone className="text-accent" width={17} height={17} />
               +91 88282 96716
             </a>
           </div>

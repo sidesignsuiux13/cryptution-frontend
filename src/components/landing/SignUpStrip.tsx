@@ -1,11 +1,11 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/icons";
 
-const BITDELTA_REGISTER_URL = "https://seekho.cryptution.com//";
+const BITDELTA_REGISTER_URL = "https://seekho.cryptution.com/register";
 
 export function SignUpStrip() {
   return (
     <section className="section-tone-white border-t border-border">
-      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-6 sm:flex-row sm:items-center sm:gap-8">
+      <div className="page-gutters flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center sm:gap-8">
         <div className="max-w-xl">
           <p className="font-display text-xl font-normal tracking-tight text-foreground sm:text-2xl">
           Ready to Begin Your Journey?

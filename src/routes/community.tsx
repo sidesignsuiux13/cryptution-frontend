@@ -9,7 +9,7 @@ import {
   MapPin,
   Check,
   ArrowUpRight,
-} from "lucide-react";
+} from "@/components/icons";
 import { PageShell, PageHero } from "@/components/landing/PageShell";
 import { SectionBadge } from "@/components/landing/primitives/SectionBadge";
 import eventPhoto from "@/assets/community-events.jpg";
@@ -62,7 +62,7 @@ const next = [
     "More learning sessions, mentoring and events with the team at our exchange partner, BitDelta India.",
   ],
 ];
-const wrap = "mx-auto max-w-[1400px] px-6 md:px-10";
+const wrap = "page-gutters";
 const heading =
   "mt-5 text-4xl md:text-5xl font-display tracking-tight text-balance";
 const copy = "mt-4 text-muted-foreground leading-relaxed";
@@ -73,7 +73,7 @@ function Enquire({ topic, children }: { topic: string; children: string }) {
       href={"/contact?topic=" + encodeURIComponent(topic)}
     >
       {children}
-      <ArrowUpRight size={18} className="shrink-0" />
+      <ArrowUpRight width={18} height={18} className="shrink-0" />
     </a>
   );
 }
@@ -82,19 +82,15 @@ function CommunityPage() {
     <PageShell>
       <PageHero
         eyebrow="Community"
-        title="A community for life,"
-        highlight="not just a course."
+        title="Nobody should face the markets"
+        highlight="alone."
         subtitle="CrypTution brings investors, advisors, traders, mentors and learners together around one idea: keep learning, share what you know and hold each other to a high standard."
       />
-      <section className="section-tone-white">
+      <section className="section-tone-1">
         <div className={wrap}>
           <div className="grid gap-8 lg:grid-cols-2 items-center">
             <div>
               <SectionBadge>Why Community Matters</SectionBadge>
-              <h2 className={heading}>
-                Nobody should face the markets{" "}
-                <span className="text-accent">alone.</span>
-              </h2>
               <p className={copy}>
                 Markets test more than knowledge. They test discipline, patience
                 and nerve. Through mentorship, events, community groups and
@@ -130,7 +126,7 @@ function CommunityPage() {
           </div>
         </div>
       </section>
-      <section id="events" className="section-tone-1">
+      <section id="events" className="section-tone-white">
         <div className={wrap}>
           <SectionBadge>Events &amp; Webinars</SectionBadge>
           <h2 className={heading}>Learn together.</h2>
@@ -153,7 +149,7 @@ function CommunityPage() {
           </Enquire>
         </div>
       </section>
-      <section className="section-tone-white">
+      <section className="section-tone-1">
         <div className={wrap}>
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <img
@@ -179,7 +175,7 @@ function CommunityPage() {
               <ul className="mt-4 space-y-3">
                 {support.map((s) => (
                   <li key={s} className="flex gap-3">
-                    <Check size={18} className="mt-1 shrink-0 text-accent" />
+                    <Check width={18} height={18} className="mt-1 shrink-0 text-accent" />
                     {s}
                   </li>
                 ))}
@@ -189,7 +185,7 @@ function CommunityPage() {
           </div>
         </div>
       </section>
-      <section className="section-tone-1">
+      <section className="section-tone-white">
         <div className={wrap}>
           <SectionBadge>What’s Coming Next</SectionBadge>
           <h2 className={heading}>Growing the community.</h2>

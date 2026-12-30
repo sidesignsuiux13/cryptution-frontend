@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { motion } from "framer-motion";
-import { Brain, TrendingUp, Wallet } from "lucide-react";
+import { Brain, TrendingUp, Wallet } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 type TradingHubVisualProps = {
@@ -52,7 +52,7 @@ export function TradingHubVisual({ className }: Readonly<TradingHubVisualProps>)
     >
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 rounded-full bg-[radial-gradient(circle_at_50%_45%,rgba(74,159,255,0.22),rgba(255,255,255,0.03),transparent_68%)]"
+        className="absolute inset-0 -z-10 rounded-full bg-[radial-gradient(circle_at_50%_45%,rgba(188,209,233,0.22),rgba(255,255,255,0.03),transparent_68%)]"
       />
 
       <motion.div
@@ -84,11 +84,11 @@ export function TradingHubVisual({ className }: Readonly<TradingHubVisualProps>)
             <svg viewBox="0 0 156 60" className="h-full w-full overflow-visible" aria-hidden>
               <defs>
                 <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="rgba(74,159,255,0.35)" />
-                  <stop offset="100%" stopColor="rgba(74,159,255,0)" />
+                  <stop offset="0%" stopColor="rgba(188,209,233,0.35)" />
+                  <stop offset="100%" stopColor="rgba(188,209,233,0)" />
                 </linearGradient>
                 <linearGradient id="chartLine" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#4A9FFF" />
+                  <stop offset="0%" stopColor="var(--brand-on-navy)" />
                   <stop offset="100%" stopColor="#7DD3FC" />
                 </linearGradient>
               </defs>
@@ -114,7 +114,7 @@ export function TradingHubVisual({ className }: Readonly<TradingHubVisualProps>)
                 cx="148"
                 cy="10"
                 r="4"
-                fill="#4A9FFF"
+                fill="var(--brand-on-navy)"
                 initial={{ scale: 0 }}
                 animate={{ scale: [1, 1.25, 1] }}
                 transition={{ delay: 1.4, duration: 2.4, repeat: Infinity }}

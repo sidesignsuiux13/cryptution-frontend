@@ -32,11 +32,11 @@ export function Seekho() {
       <div className="pointer-events-none absolute -top-10 left-4 -z-10 md:left-12">
         <SectionNumber>02</SectionNumber>
       </div>
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <div className="page-gutters">
         <Reveal className="max-w-2xl">
           <SectionBadge number="02">Seekho</SectionBadge>
           <SplitHeading className="mt-7 font-display font-normal leading-[1.02] tracking-tight" style={{ fontSize: "clamp(2.5rem, 5vw, 4.25rem)" }}>
-            A track built for <span style={{ color: "#4A9FFF" }}>mastery</span>.
+            A track built for <span className="text-accent">mastery</span>.
           </SplitHeading>
           <p className="mt-7 text-base font-normal leading-relaxed text-muted-foreground">
             Five structured tiers. One clear path from your first lesson to operating like a professional.

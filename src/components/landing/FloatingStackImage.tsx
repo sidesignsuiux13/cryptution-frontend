@@ -29,7 +29,7 @@ export function FloatingStackImage({ className }: Readonly<FloatingStackImagePro
         <img
           src={highresStackImg}
           alt="Layered AI learning stack"
-          className="h-auto w-full object-contain drop-shadow-[0_28px_56px_rgba(74,159,255,0.35)]"
+          className="h-auto w-full object-contain drop-shadow-[0_28px_56px_rgba(188,209,233,0.35)]"
         />
       </motion.div>
     </div>

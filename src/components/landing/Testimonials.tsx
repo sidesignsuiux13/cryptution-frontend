@@ -59,14 +59,14 @@ const reviews: Review[] = [
 export function Testimonials() {
   return (
     <section className="section-tone-2 relative overflow-hidden">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <div className="page-gutters">
         <Reveal className="max-w-4xl">
           <SectionBadge>Testimonials</SectionBadge>
           <SplitHeading
             className="mt-7 font-display font-normal leading-[1.02] tracking-tight"
             style={{ fontSize: "clamp(2rem, 5vw, 4.25rem)" }}
           >
-            Real progress. <span style={{ color: "#4A9FFF" }}>Real learners.</span>
+            Real progress. <span className="text-accent">Real learners.</span>
           </SplitHeading>
         </Reveal>
 
