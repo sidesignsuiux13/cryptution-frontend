@@ -1,93 +1,85 @@
-# Frontend
+# CrypTution Frontend
 
+CrypTution's public website is a React 19 and TypeScript single-page app built with Vite, TanStack Router and Tailwind CSS. It covers learning tracks, CryptoPedia courses, market charts, community programmes and enquiries.
 
+**Use `source-november` for frontend development.** The default branch, `main`, contains a separate Python-based preview. If you see `server.py` but no `package.json`, switch branches before installing dependencies.
 
-## Getting started
+## Quick start
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Use Node.js 22.12 or newer and npm. You need access to the private GitHub repository.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.omni-bridge.com/cryptution/frontend.git
-git branch -M main
-git push -uf origin main
+```sh
+git clone --branch source-november https://github.com/sidesignsuiux13/cryptution-frontend.git
+cd cryptution-frontend
+npm ci
+npm run dev
 ```
 
-## Integrate with your tools
+Open [localhost:8080](http://localhost:8080). If the port is busy, use the URL printed by Vite. No local backend or environment file is required to render the site.
 
-* [Set up project integrations](https://gitlab.omni-bridge.com/cryptution/frontend/-/settings/integrations)
+For an existing clone, run `git fetch origin` and `git switch source-november` before `npm ci`. Create your feature branch from there.
 
-## Collaborate with your team
+## Development commands
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Vite with hot reload |
+| `npx tsc --noEmit` | Check TypeScript separately from the Vite build |
+| `npm run lint` | Run ESLint, including Prettier checks |
+| `npm run format` | Rewrite formatting across the repository |
+| `npm run build` | Generate the production site in `dist/` |
+| `npm run preview -- --port 4173` | Serve the last build alongside the dev server |
 
-## Test and Deploy
+## Where to make changes
 
-Use the built-in continuous integration in GitLab.
+| Area | Files |
+| --- | --- |
+| App startup, scrolling and routing | [main.tsx](src/main.tsx), [router.tsx](src/router.tsx), [use-smooth-scroll.ts](src/hooks/use-smooth-scroll.ts) |
+| Homepage section order | [routes/index.tsx](src/routes/index.tsx) |
+| Inner pages and shared layout | [routes](src/routes), [PageShell.tsx](src/components/landing/PageShell.tsx) |
+| Navigation, breadcrumbs and footer | [Nav.tsx](src/components/landing/Nav.tsx), [pageGroups.ts](src/components/landing/pageGroups.ts), [Footer.tsx](src/components/landing/Footer.tsx) |
+| Homepage content and FAQs | [content.ts](src/lib/content.ts), [faqs.json](src/lib/faqs.json), [heroSlides.ts](src/components/landing/hero/heroSlides.ts) |
+| Shared styles and icons | [styles.css](src/styles.css), [icons.ts](src/components/icons.ts) |
+| Imported images and static files | [src/assets](src/assets), [public](public) |
+| Page metadata | [site.ts](src/lib/site.ts), [index.html](index.html), individual route files |
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+To add a page, create a route in `src/routes/` and run Vite to regenerate `src/routeTree.gen.ts`. Commit the generated changes with the route. Use `PageShell` for the shared layout and add the path to `pageGroups.ts` for the breadcrumb and footer. Update `Nav.tsx` if the page belongs in the header.
 
-***
+## Configuration
 
-# Editing this README
+Place local overrides in a gitignored `.env.local` file and restart Vite. Vite embeds `VITE_*` values in client code at build time. Keep secrets out of these variables.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+```dotenv
+VITE_SITE_URL=http://localhost:8080
+VITE_OG_IMAGE_URL=http://localhost:8080/og-share.jpg
+VITE_CLEVERTAP_ENABLED=false
+```
 
-## Suggestions for a good README
+- **Site URLs** — Set `VITE_SITE_URL` to the public HTTPS origin before a production build. It defaults to `https://cryptution-dev.vinsys.live`. The share image defaults to `/og-share.jpg` on that origin.
+- **Analytics** — The [CleverTap integration](src/lib/analytics/clevertap.ts) reads `VITE_CLEVERTAP_ENABLED`, `VITE_CLEVERTAP_ACCOUNT_ID`, `VITE_CLEVERTAP_REGION` and `VITE_CLEVERTAP_TOKEN`. The enable flag controls app events. [index.html](index.html) also loads the SDK independently, so block SDK requests locally if you need a session without analytics.
+- **Forms** — Contact and feedback open an email draft through `mailto:`. The visitor sends it from their email app. There is no form submission backend in this repository.
+- **Charts** — TradingView loads on demand and requires network access. A direct chart link appears if its embed script fails.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Testing
 
-## Name
-Choose a self-explaining name for your project.
+Run `npx tsc --noEmit`, `npm run lint` and `npm run build` before submitting changes. Check the production preview at desktop, tablet and mobile widths.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+1. Use the About menu to reach Why CrypTution and FAQs from the homepage and an inner page. Repeat a link after scrolling away.
+2. Test the carousel, certificate panels, pricing controls, FAQ search and CryptoPedia filters.
+3. Open an enquiry from Community and verify the topic is preselected. Check feedback validation and keyboard dismissal without sending an email.
+4. Switch the chart between BTC and ETH. Refresh an inner route such as `/learning-tracks` and confirm it still loads.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+**Analytics testing is separate.** `npm run test:clevertap` uses Playwright and can send real events. Use a test account and verify both SDK configurations first. Install Chromium with `npx playwright install chromium`. The script targets `http://localhost:8080` unless you set `CT_TEST_URL`.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Deployment
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Build with `npm ci && npm run build` and publish `dist/`. Serve static assets directly and rewrite unmatched page paths to `/index.html` so direct links and refreshes work. [vercel.json](vercel.json) provides this rewrite for Vercel. Select the branch containing the React source when configuring a deployment.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+For a local container build, the [Dockerfile](Dockerfile) targets Linux AMD64 and exposes port 4001.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+```sh
+docker build -t cryptution-frontend .
+docker run --rm -p 4001:4001 cryptution-frontend
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Open [localhost:4001](http://localhost:4001). The Dockerfile copies selected files into the build stage. To customize site metadata in Docker, pass the site variables into that stage before Vite runs.
